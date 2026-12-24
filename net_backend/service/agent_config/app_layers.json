@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "_comment": "仅描述应用与角色/工具组的绑定；output_token_limit、memory_turns、max_tool_rounds、skill_ids 唯一数据源为 backend/data/agent/system_roles.json。inject_personal：每轮注入主任个人档案摘要；ignore_role_tool_filter：不按角色 tool_ids 裁剪工具（数字人借用任意角色的人设，但保留全部工具组）",
+  "apps": {
+    "home": {
+      "system_role_id": "sys_home_butler",
+      "tool_groups": ["tasks", "knowledge"],
+      "enable_skills": true,
+      "inject_personal": true
+    },
+    "personal": {
+      "system_role_id": "sys_personal_butler",
+      "tool_groups": ["tasks", "knowledge", "personal"],
+      "enable_skills": true,
+      "inject_personal": true
+    },
+    "digital_human": {
+      "system_role_id": "sys_personal_butler",
+      "tool_groups": ["tasks", "knowledge", "personal"],
+      "enable_skills": true,
+      "inject_personal": true,
+      "ignore_role_tool_filter": true
+    },
+    "task_mgmt": {
+      "system_role_id": "sys_task_helper",
+      "tool_groups": ["tasks"],
+      "enable_skills": true,
+      "inject_personal": true
+    },
+    "work_system": {
+      "system_role_id": "sys_work_helper",
+      "tool_groups": ["tasks"],
+      "enable_skills": true,
+      "inject_personal": true
+    },
+    "knowledge": {
+      "system_role_id": "sys_kb_master",
+      "tool_groups": ["knowledge"],
+      "enable_skills": true
+    },
+    "llm_chat": {
+      "system_role_id": "sys_llm_chat",
+      "tool_groups": ["demo"],
+      "enable_skills": false
+    },
+    "news": {
+      "system_role_id": "sys_news_trump",
+      "tool_groups": ["news"],
+      "enable_skills": true
+    },
+    "scratchpad": {
+      "system_role_id": "sys_notebook_master",
+      "tool_groups": ["notebook"],
+      "enable_skills": true
+    },
+    "stock": {
+      "system_role_id": "sys_budget_analyst",
+      "tool_groups": [],
+      "enable_skills": false
+    },
+    "english_learning": {
+      "system_role_id": "sys_english_shakespeare",
+      "tool_groups": ["english"],
+      "enable_skills": true
+    },
+    "ppt_studio": {
+      "system_role_id": "sys_ppt_director",
+      "tool_groups": ["ppt"],
+      "enable_skills": true
+    },
+    "code_camp": {
+      "system_role_id": "sys_code_camp_coach",
+      "tool_groups": ["code_camp", "web_search"],
+      "enable_skills": false
+    },
+    "web_agent": {
+      "system_role_id": "sys_web_agent",
+      "tool_groups": [],
+      "enable_skills": false
+    }
+  }
+}

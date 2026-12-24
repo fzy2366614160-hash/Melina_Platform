@@ -1,0 +1,41 @@
+name: Platform Guards
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  guards:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dev dependencies
+        run: pip install -r requirements/dev.txt
+
+      - name: Ruff (common + scripts)
+        run: ruff check local/frontend/app/common local/service/app net_backend/service/app scripts --select E,F,W,I
+
+      - name: Pytest pyside
+        run: pytest local/frontend/tests -q
+
+      - name: Pytest local backend
+        run: pytest local/service/tests -q
+
+      - name: Pytest net backend
+        run: pytest net_backend/service/tests -q
+
+      - name: UI law (full scan vs baseline)
+        run: python scripts/check_ui_law.py
+
+      - name: Arch law (full scan vs baseline)
+        run: python scripts/check_arch_law.py
+
+      - name: Guard fixtures must fail
+        run: |
+          python scripts/check_ui_law.py docs/remediation/guards/fixtures/bad_font_literal.py; test $? -ne 0

@@ -1,0 +1,344 @@
+{
+  "version": 1,
+  "updated": "2026-09-20",
+  "note": "Initial placeholder. Run: python scripts/check_ui_law.py --update-baseline && python scripts/check_arch_law.py --update-baseline after scripts/check_*.py land (task 002). Ratchet: counts may only decrease unless --update-baseline.",
+  "ui": {
+    "pyside/app/apps/budget/budget_app_window.py": {
+      "UI-F01": 1
+    },
+    "pyside/app/apps/budget/pages/budget_page.py": {
+      "UI-F06": 1
+    },
+    "pyside/app/apps/budget/pages/home_page.py": {
+      "UI-F06": 15,
+      "UI-F01": 2,
+      "UI-F05": 1
+    },
+    "pyside/app/apps/budget/pages/settings_page.py": {
+      "UI-F06": 1
+    },
+    "pyside/app/apps/budget/pages/transactions_page.py": {
+      "UI-F06": 1
+    },
+    "pyside/app/apps/budget/theme.py": {
+      "UI-F06": 6
+    },
+    "pyside/app/apps/english_learning/english_learning_window.py": {
+      "UI-F06": 7,
+      "UI-F01": 1,
+      "UI-F04": 1
+    },
+    "pyside/app/apps/english_learning/widgets/block_flow.py": {
+      "UI-F06": 11
+    },
+    "pyside/app/apps/english_learning/widgets/card_browser.py": {
+      "UI-F06": 5
+    },
+    "pyside/app/apps/english_learning/widgets/cards.py": {
+      "UI-F06": 20,
+      "UI-F04": 1,
+      "UI-F05": 5
+    },
+    "pyside/app/apps/english_learning/widgets/compact_widgets.py": {
+      "UI-F06": 10
+    },
+    "pyside/app/apps/english_learning/widgets/content_editors.py": {
+      "UI-F06": 1
+    },
+    "pyside/app/apps/english_learning/widgets/daily_plan_view.py": {
+      "UI-F06": 41,
+      "UI-F01": 1
+    },
+    "pyside/app/apps/english_learning/widgets/dictation_session.py": {
+      "UI-F06": 6
+    },
+    "pyside/app/apps/english_learning/widgets/english_assistant_panel.py": {
+      "UI-F06": 4
+    },
+    "pyside/app/apps/english_learning/widgets/mini_dict_popup.py": {
+      "UI-F06": 7,
+      "UI-F05": 1
+    },
+    "pyside/app/apps/english_learning/widgets/phrase_panel.py": {
+      "UI-F06": 20,
+      "UI-F01": 1
+    },
+    "pyside/app/apps/english_learning/widgets/phrase_study_widget.py": {
+      "UI-F06": 6
+    },
+    "pyside/app/apps/english_learning/widgets/practice_panels/reading_panel.py": {
+      "UI-F06": 1
+    },
+    "pyside/app/apps/english_learning/widgets/reader_widget.py": {
+      "UI-F06": 10,
+      "UI-F04": 9,
+      "UI-F05": 7
+    },
+    "pyside/app/apps/english_learning/widgets/reading_app.py": {
+      "UI-F06": 1,
+      "UI-F05": 1
+    },
+    "pyside/app/apps/english_learning/widgets/reading_home.py": {
+      "UI-F06": 5
+    },
+    "pyside/app/apps/english_learning/widgets/reading_news.py": {
+      "UI-F06": 3,
+      "UI-F05": 4
+    },
+    "pyside/app/apps/english_learning/widgets/reading_topic.py": {
+      "UI-F06": 2,
+      "UI-F05": 1
+    },
+    "pyside/app/apps/english_learning/widgets/selectable_text.py": {
+      "UI-F06": 1
+    },
+    "pyside/app/apps/english_learning/widgets/sentence_panel.py": {
+      "UI-F06": 8
+    },
+    "pyside/app/apps/english_learning/widgets/sentence_study_widget.py": {
+      "UI-F06": 5
+    },
+    "pyside/app/apps/english_learning/widgets/settings_panel.py": {
+      "UI-F04": 4
+    },
+    "pyside/app/apps/english_learning/widgets/speaking_app.py": {
+      "UI-F06": 15
+    },
+    "pyside/app/apps/english_learning/widgets/speaking_bank.py": {
+      "UI-F06": 2
+    },
+    "pyside/app/apps/english_learning/widgets/speaking_ielts.py": {
+      "UI-F06": 4,
+      "UI-F04": 3
+    },
+    "pyside/app/apps/english_learning/widgets/speaking_practice.py": {
+      "UI-F06": 10,
+      "UI-F01": 1
+    },
+    "pyside/app/apps/english_learning/widgets/study_session.py": {
+      "UI-F06": 6,
+      "UI-F01": 1
+    },
+    "pyside/app/apps/english_learning/widgets/system_status_panel.py": {
+      "UI-F06": 6
+    },
+    "pyside/app/apps/english_learning/widgets/today_plan_page.py": {
+      "UI-F06": 18,
+      "UI-F04": 1
+    },
+    "pyside/app/apps/english_learning/widgets/unified_search_bar.py": {
+      "UI-F06": 4,
+      "UI-F04": 2
+    },
+    "pyside/app/apps/english_learning/widgets/word_detail_panel.py": {
+      "UI-F06": 20,
+      "UI-F01": 1
+    },
+    "pyside/app/apps/english_learning/widgets/wordbook_panel.py": {
+      "UI-F06": 20,
+      "UI-F01": 1,
+      "UI-F04": 1,
+      "UI-F05": 4
+    },
+    "pyside/app/apps/english_learning/widgets/writing_app.py": {
+      "UI-F06": 8
+    },
+    "pyside/app/apps/english_learning/widgets/writing_studio.py": {
+      "UI-F06": 3
+    },
+    "pyside/app/apps/english_mini/mini_window.py": {
+      "UI-F06": 3
+    },
+    "pyside/app/apps/english_mini/word_quick_add.py": {
+      "UI-F06": 2
+    },
+    "pyside/app/apps/knowledge/knowledge_app_window.py": {
+      "UI-F06": 8,
+      "UI-F04": 1
+    },
+    "pyside/app/apps/llm/llm_app_window_legacy.py": {
+      "UI-F01": 1,
+      "UI-F06": 9,
+      "UI-F04": 1,
+      "UI-F03": 1
+    },
+    "pyside/app/apps/llm/studio/pages/models_page.py": {
+      "UI-F06": 7
+    },
+    "pyside/app/apps/llm/studio/pages/skill_studio_page.py": {
+      "UI-F06": 1,
+      "UI-F01": 3
+    },
+    "pyside/app/apps/llm/studio/widgets/cards.py": {
+      "UI-F01": 1,
+      "UI-F06": 1
+    },
+    "pyside/app/apps/notebook/agent_trace_html.py": {
+      "UI-F06": 4
+    },
+    "pyside/app/apps/notebook/document_agent_chat.py": {
+      "UI-F06": 2,
+      "UI-F01": 1
+    },
+    "pyside/app/apps/notebook/document_diff_preview.py": {
+      "UI-F06": 1
+    },
+    "pyside/app/apps/notebook/document_edit_utils.py": {
+      "UI-F01": 1
+    },
+    "pyside/app/apps/notebook/document_inline_diff.py": {
+      "UI-F06": 1,
+      "UI-F04": 1
+    },
+    "pyside/app/apps/notebook/notebook_app_window.py": {
+      "UI-F06": 5,
+      "UI-F03": 2
+    },
+    "pyside/app/apps/ppt_studio/ppt_studio_theme.py": {
+      "UI-F06": 3
+    },
+    "pyside/app/apps/ppt_studio/ui/image_workspace_dialog.py": {
+      "UI-F06": 3,
+      "UI-F01": 1
+    },
+    "pyside/app/apps/ppt_studio/ui/ppt_canvas_widget.py": {
+      "UI-F06": 1
+    },
+    "pyside/app/apps/ppt_studio/ui/ppt_editor_inspector.py": {
+      "UI-F06": 6,
+      "UI-F01": 4
+    },
+    "pyside/app/apps/ppt_studio/ui/ppt_editor_page.py": {
+      "UI-F06": 7,
+      "UI-F01": 3
+    },
+    "pyside/app/apps/ppt_studio/ui/ppt_header_bar.py": {
+      "UI-F06": 3,
+      "UI-F01": 1
+    },
+    "pyside/app/apps/ppt_studio/ui/ppt_home_page.py": {
+      "UI-F06": 7,
+      "UI-F01": 1
+    },
+    "pyside/app/apps/ppt_studio/ui/ppt_left_sidebar.py": {
+      "UI-F06": 3,
+      "UI-F01": 1
+    },
+    "pyside/app/apps/ppt_studio/ui/ppt_placeholder_dialog.py": {
+      "UI-F06": 1
+    },
+    "pyside/app/apps/ppt_studio/ui/ppt_status_bar.py": {
+      "UI-F06": 3
+    },
+    "pyside/app/apps/ppt_studio/ui/template_drawer.py": {
+      "UI-F06": 1,
+      "UI-F01": 1
+    },
+    "pyside/app/apps/scratchpad/notebook_dialogs.py": {
+      "UI-F06": 6
+    },
+    "pyside/app/apps/scratchpad/scratchpad_window.py": {
+      "UI-F01": 4,
+      "UI-F06": 1,
+      "UI-F03": 1,
+      "UI-F05": 2
+    },
+    "pyside/app/apps/web_agent/theme.py": {
+      "UI-F06": 6
+    },
+    "pyside/app/apps/web_agent/web_agent_app_window.py": {
+      "UI-F06": 4
+    },
+    "pyside/app/common/tts/__init__.py": {
+      "UI-F06": 2
+    },
+    "pyside/app/common/widgets/agent_conversation_ui.py": {
+      "UI-F06": 2
+    },
+    "pyside/app/common/widgets/insight_style_loading.py": {
+      "UI-F06": 1,
+      "UI-F05": 1
+    },
+    "pyside/app/shell/main_window.py": {
+      "UI-F06": 7,
+      "UI-F01": 1,
+      "UI-F04": 1,
+      "UI-F03": 1
+    },
+    "pyside/app/shell/right_panel_web_mode.py": {
+      "UI-F06": 2
+    }
+  },
+  "arch": {
+    "pyside/app/apps/_guard_fixtures/urllib_window_window.py": {
+      "AR-H02": 1
+    },
+    "pyside/app/apps/code_camp/code_camp_window.py": {
+      "AR-H04": 1
+    },
+    "pyside/app/apps/english_learning/config.py": {
+      "AR-H03": 1
+    },
+    "pyside/app/apps/english_learning/english_learning_window.py": {
+      "AR-H04": 1
+    },
+    "pyside/app/apps/english_learning/unified_lookup.py": {
+      "AR-H01": 2,
+      "AR-H02": 2
+    },
+    "pyside/app/apps/english_learning/widgets/reading_news.py": {
+      "AR-H02": 1
+    },
+    "pyside/app/apps/english_learning/widgets/speaking_app.py": {
+      "AR-H02": 1
+    },
+    "pyside/app/apps/english_learning/widgets/speaking_practice.py": {
+      "AR-H05": 1
+    },
+    "pyside/app/apps/english_learning/widgets/system_status_panel.py": {
+      "AR-H01": 1,
+      "AR-H04": 1
+    },
+    "pyside/app/apps/english_learning/widgets/wordbook_panel.py": {
+      "AR-H04": 1
+    },
+    "pyside/app/apps/english_learning/widgets/writing_app.py": {
+      "AR-H02": 1
+    },
+    "pyside/app/apps/llm/studio/stores/catalog_store.py": {
+      "AR-H02": 1
+    },
+    "pyside/app/apps/llm/studio/stores/skill_store.py": {
+      "AR-H02": 2
+    },
+    "pyside/app/apps/notebook/notebook_app_window.py": {
+      "AR-H04": 1
+    },
+    "pyside/app/apps/scratchpad/scratchpad_window.py": {
+      "AR-H04": 2
+    },
+    "pyside/app/apps/tasks/task_management_window.py": {
+      "AR-H04": 2,
+      "AR-H05": 1
+    },
+    "pyside/app/apps/tasks/work_system_helpers.py": {
+      "AR-H05": 1
+    },
+    "pyside/app/apps/tasks/work_system_window.py": {
+      "AR-H02": 2,
+      "AR-H04": 2
+    },
+    "pyside/app/apps/tasks/yunxiao_report_helpers.py": {
+      "AR-H05": 1
+    },
+    "pyside/app/apps/web_agent/api_client.py": {
+      "AR-H03": 1
+    },
+    "pyside/app/apps/web_agent/web_agent_app_window.py": {
+      "AR-H02": 1
+    },
+    "pyside/app/common/storage.py": {
+      "AR-H03": 1
+    }
+  }
+}

@@ -1,0 +1,12 @@
+在这台机器上启动网站和账号服务：
+
+1. pip install -r requirements.txt
+2. 设置环境变量 TUNNEL_AGENT_TOKEN。家里的业务后端用同一个口令去连接 /ws/tunnel-agent，IP 变了也能挂上。
+3. python run.py
+
+默认监听 0.0.0.0:80。端口可以用 MELINA_PORT 改。
+第一次启动会建立管理员 admin，密码是环境变量 LLM_ADMIN_PASSWORD，没设就是 admin123。公开之前先改掉。
+
+账号和安装包在与这个文件夹同级的 data 里。笔记、对话这些业务数据也不在这里。
+远程后端是多人共用的那一台，注册用户默认走它。
+本地后端要在账号页开通之后才能用，数据留在对方自己的电脑上。本地后端的 exe 还没有放出。

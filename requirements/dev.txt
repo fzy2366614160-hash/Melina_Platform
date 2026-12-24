@@ -1,0 +1,3 @@
+# CI and local dev: guard scripts + unit tests
+pytest>=8.0
+ruff>=0.4

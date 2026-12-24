@@ -1,0 +1,22 @@
+{
+  "id": "ppt_generate_full",
+  "title": "PPT 完整生成",
+  "description": "Text → Outline → Slide Plan → Layout → Image Match → Render",
+  "app_id": "ppt_studio",
+  "role_id": "sys_ppt_director",
+  "trigger": "manual",
+  "refresh_apps": ["ppt_studio"],
+  "params_schema": {
+    "project_id": { "type": "string", "description": "PPT 项目 ID" },
+    "text": { "type": "string", "description": "源文本内容" },
+    "title": { "type": "string", "description": "演示文稿标题，可空" }
+  },
+  "prompt_template_id": "ppt_generate_user",
+  "steps": [
+    { "id": "analyze_text", "type": "tool", "tool_id": "scene_ppt_analyze_text" },
+    { "id": "plan_slides", "type": "tool", "tool_id": "scene_ppt_plan_slides" },
+    { "id": "match_images", "type": "tool", "tool_id": "scene_ppt_match_images" },
+    { "id": "render", "type": "tool", "tool_id": "scene_ppt_render" },
+    { "id": "refresh", "type": "refresh" }
+  ]
+}

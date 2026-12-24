@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070b14">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Melina 手机版</title>
+  <link rel="stylesheet" href="/m.css">
+</head>
+<body>
+  <section class="screen" id="gate">
+    <div class="brand">Melina</div>
+    <p class="lead">手机只看已经同步好的内容。新闻不在手机上抓取。</p>
+    <form class="card" id="login-form">
+      <label for="user">用户名</label>
+      <input id="user" autocomplete="username" required>
+      <label for="pass">密码</label>
+      <input id="pass" type="password" autocomplete="current-password" required>
+      <button class="go" type="submit">登录</button>
+      <p class="msg" id="login-msg"></p>
+    </form>
+  </section>
+
+  <div id="app" hidden>
+    <header class="head">
+      <div>
+        <h1 id="title">英语</h1>
+        <p id="who"></p>
+      </div>
+      <button class="ghost" type="button" id="logout">退出</button>
+    </header>
+    <main id="view"></main>
+    <nav class="tabs" id="tabs">
+      <button class="tab" type="button" data-tab="speak">口语</button>
+      <button class="tab" type="button" data-tab="book">单词书</button>
+      <button class="tab" type="button" data-tab="words">词表</button>
+      <button class="tab" type="button" data-tab="read">阅读</button>
+      <button class="tab" type="button" data-tab="news">洞察</button>
+      <button class="tab" type="button" data-tab="butler">管家</button>
+      <button class="tab" type="button" data-tab="more">更多</button>
+    </nav>
+  </div>
+  <script src="/m.js"></script>
+</body>
+</html>

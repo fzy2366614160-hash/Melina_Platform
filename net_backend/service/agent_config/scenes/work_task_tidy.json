@@ -1,0 +1,15 @@
+{
+  "id": "work_task_tidy",
+  "title": "归哪条",
+  "description": "看随手条能不能归进进行中的大任务。对不上就提问，不写台账。",
+  "app_id": "work_system",
+  "role_id": "sys_work_helper",
+  "trigger": "manual",
+  "refresh_apps": [],
+  "params_schema": {},
+  "prompt_template_id": "work_task_tidy",
+  "steps": [
+    { "id": "brief", "type": "tool", "tool_id": "scene_work_task_brief", "args": { "mode": "tidy" } },
+    { "id": "reply", "type": "llm", "prompt_template_id": "work_task_tidy", "role_id": "sys_work_helper" }
+  ]
+}

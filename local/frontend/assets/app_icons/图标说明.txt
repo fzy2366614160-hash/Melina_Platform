@@ -1,0 +1,20 @@
+将应用图标 PNG 放在本目录下（建议透明背景，正方形）。
+
+文件名与左侧导航 id 对应：
+  home.png          — 主页
+  llm_chat.png      — 大模型对话
+  task_mgmt.png     — 任务管理
+  memo.png          — 备忘录
+  knowledge.png     — 知识库
+  stock.png         — 预算开支管理
+  news.png          — 热点新闻
+  more.png          — 更多应用
+  scratchpad.png    — 草稿纸（可选；优先使用 notebook.png 作为「记录本」图标）
+  notebook.png      — 记录本 / 记事本（导航 id 仍为 scratchpad）
+  English.png       — 英语学习（侧栏图标 + 占位页大图）
+  box.png           — 3D引擎（侧栏图标 + 占位页大图）
+  dir.png           — 记录本左侧树：文件夹
+  file.png          — 记录本左侧树：文稿 / 备忘录条目
+  arrow.png         — 记录本树展开箭头（收起向右，展开顺时针转 90° 向下）
+
+若缺少某个文件，界面将使用内置字符图标或灰色占位图。

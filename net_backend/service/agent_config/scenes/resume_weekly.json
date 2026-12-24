@@ -1,0 +1,15 @@
+{
+  "id": "resume_weekly",
+  "title": "每周简历",
+  "description": "周一或错过周一后的下次启动，把新的工作记录追加进简历。没有新事实只记周次。",
+  "app_id": "personal",
+  "role_id": "sys_personal_butler",
+  "trigger": "schedule",
+  "schedule_interval_sec": 86400,
+  "refresh_apps": ["personal"],
+  "params_schema": {},
+  "steps": [
+    { "id": "update", "type": "tool", "tool_id": "scene_resume_weekly" },
+    { "id": "refresh", "type": "refresh" }
+  ]
+}

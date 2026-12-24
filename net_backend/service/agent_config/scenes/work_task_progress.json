@@ -1,0 +1,15 @@
+{
+  "id": "work_task_progress",
+  "title": "进度",
+  "description": "用几句话看进行中的大任务卡在哪。记录对不上就提问，不写台账。",
+  "app_id": "work_system",
+  "role_id": "sys_work_helper",
+  "trigger": "manual",
+  "refresh_apps": [],
+  "params_schema": {},
+  "prompt_template_id": "work_task_progress",
+  "steps": [
+    { "id": "brief", "type": "tool", "tool_id": "scene_work_task_brief", "args": { "mode": "progress" } },
+    { "id": "reply", "type": "llm", "prompt_template_id": "work_task_progress", "role_id": "sys_work_helper" }
+  ]
+}

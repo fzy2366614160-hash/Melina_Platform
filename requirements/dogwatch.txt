@@ -1,0 +1,11 @@
+# 狗子监控：视频流 + 视觉模型训练/推理（独立 CUDA 环境 .venv-dogwatch）
+# torch / torchvision 由 setup-dogwatch-venv.ps1 先从 PyTorch CUDA 源安装
+ultralytics>=8.3
+lap>=0.5.12
+opencv-python>=4.9
+numpy>=1.26,<2
+openai>=1.0
+httpx>=0.27
+onnx>=1.16
+onnxscript>=0.2
+onnxruntime-gpu>=1.18

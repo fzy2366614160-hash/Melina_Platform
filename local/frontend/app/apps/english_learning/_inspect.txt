@@ -1,0 +1,42 @@
+==CET4==
+  '\ufeff大学英语四级大纲单词表'
+  '(共 4615 词)'
+  ''
+  'A'
+  ''
+  'a art.一(个)；每一(个)'
+==CET6==
+  'abandon [əˈbændən] v. 1. 抛弃，放弃 2. 离弃(家园、船只、飞机等) 3. 遗弃(妻、子女等)'
+  'abnormal [æbˈnɔːməl] adj. 不正常的'
+  'abolish [əˈbɒlɪʃ] n. 废除，消除 v. 废除，取消'
+  'abortion [әˈbɒːʃәn] n. 1. 流产，小产，堕胎 2. (计划、工程等的)中途失败;中止，中辍的计划'
+  'abrupt [əˈbrʌpt] adj. 1. 突然的，出其 不意的 2. 陡峭的  3. 粗鲁的，无礼的'
+  'absence [ˈæbsəns] n. 1. 缺席 2. 缺乏，不存在'
+==TOEFL==
+  "abashed           [ə'bæʃt]              adj. 不安的；窘迫的；尴尬的"
+  "abate             [ə'beit]              vt. 缓和,减弱,减少,废除 vi. 缓和,减弱,减少"
+  "abdicate          [æbdi'keit]           vt. 放弃 vi. 逊位"
+  "abduct            [æb'dʌkt]             vt. 诱拐,绑走"
+  "abhorrent         [əb'hɔrənt]           a. 令人憎恨的,可恶的,不一致的,相反的,厌恶的"
+  "ablaze            [ə'bleiz]             a. 着火的,闪亮的,激昂的 ad. 着火,闪耀"
+==GRE==
+  'abase [əˈbeis] v. 降低自己，贬抑，使卑下'
+  'abash [əˈbæʃ] v. 使害羞，使尴尬'
+  'aberrant [æˈberənt] a. 越轨的；异常的'
+  'aberration [ˌæbəˈreiʃən] n. 离开正路，脱离常轨；变形'
+  'abet [əˈbet] v. 教唆，鼓励，帮助'
+  'abeyance [əˈbeiəns] n. 中止，搁置'
+==TEM8==
+  'abacus [ˈæbəkəs] n. 算盘'
+  'abase [əˈbeɪs] v. 贬抑，使谦卑'
+  'abate [əˈbeɪt] v. (指风势、疼痛等)减弱，减轻，减退'
+  'abbreviate [əˈbriːvɪeɪt] v. 缩短(字、词组等)，缩写'
+  'abbreviation [əˌbriːvɪˈeɪʃn] n. 缩写'
+  'abdicate [ˈæbdɪkeɪt] v. 正式放弃(官职、权利)，让位，退位，逊位'
+==IELTS==
+  '雅思词汇词根+联想记忆法（乱序便携版） 单词表'
+  ''
+  'README'
+  '《雅思词汇词根+联想记忆法（乱序便携版）》  由新东方出版。'
+  '记录在这里是方便自己学习，因为我买的是Kindle版本，听MP3时不方便快速查询单词，所以就手工将所有单词全部抄录一次，方便快速查询。'
+  '本人不对内容的正确及完整性负责，如果想要学习，还是建议大家自行购买书籍。'

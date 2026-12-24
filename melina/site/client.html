@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>客户端 — Melina</title>
+  <link rel="stylesheet" href="/site.css">
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="/">Meli<span>na</span></a>
+    <nav>
+      <a href="/work">工作台</a>
+      <a href="/client" aria-current="page">客户端</a>
+      <a href="/account">账号</a>
+      <a class="pill" href="/account" data-session-pill>登录 / 注册</a>
+    </nav>
+  </header>
+  <main class="page">
+    <p class="eyebrow">CLIENT DOWNLOAD</p>
+    <h1>客户端下载</h1>
+    <p class="lead">选择适合的安装包，下载并开始使用 Melina。</p>
+    <a class="banner" href="/account">下载前先到账号页登记</a>
+    <p class="note" id="release-notes">正在问服务器要版本清单。</p>
+    <div class="split" id="packs"></div>
+    <div class="dl-states" id="dl-states"></div>
+  </main>
+  <script src="/site.js"></script>
+  <script>
+    function pack(title, blurb, current, versions) {
+      const cur = current && current.file ? current : null;
+      const older = (versions || []).filter(item => !cur || item.version !== cur.version || item.file !== cur.file);
+      const head = cur
+        ? "<p class='status-on'>当前版本 " + esc(cur.version || "") + "</p><p class='note'>" + esc(cur.notes || "这一版没有单独说明。") + "</p>"
+          + "<a class='primary' href='/download/" + encodeURIComponent(cur.file) + "'>下载" + esc(title) + "</a>"
+        : "<p class='warn'>空状态：这一类还没有包。</p>";
+      const rows = older.map(item => "<li><span>" + esc(item.version || item.file || "") + "</span><a href='/download/"
+        + encodeURIComponent(item.file || "") + "'>下载</a></li>").join("");
+      const old = rows ? "<h3>旧版本</h3><ul class='old-vers'>" + rows + "</ul>" : "";
+      return "<section class='panel'><h2>" + esc(title) + "</h2><p class='note'>" + esc(blurb) + "</p>" + head + old + "</section>";
+    }
+
+    api("/release.json").then(info => {
+      const notes = document.getElementById("release-notes");
+      const states = document.getElementById("dl-states");
+      const local = info.local || {};
+      const current = info.ready ? { version: info.version, file: info.file, notes: info.notes } : null;
+      const localCurrent = local.ready ? { version: local.version, file: local.file, notes: local.notes } : null;
+      notes.textContent = "前端 " + (info.version || "还没有") + "，本地包 " + (local.version || "还没有") + "。";
+      document.getElementById("packs").innerHTML =
+        pack("前端包", "解压后打开 Melina。", current, info.versions || [])
+        + pack("本地包", "解压后打开 MelinaLocal，数据留在本机。", localCurrent, local.versions || []);
+      states.innerHTML = (!info.ready && !local.ready)
+        ? "<p class='warn'>空状态：服务器上还没有包。</p>"
+        : "";
+    }).catch(err => {
+      const text = String(err.message || "");
+      const down = text.indexOf("tunnel") >= 0 || text.indexOf("offline") >= 0;
+      document.getElementById("release-notes").textContent = down ? "版本清单暂时读不到。" : "暂时读不到版本。";
+      document.getElementById("dl-states").innerHTML = down
+        ? "<p class='warn'>失败状态：家里的机器没连上，隧道恢复后才能下载。</p>"
+        : "<p class='warn'>暂时读不到版本。</p>";
+    });
+  </script>
+</body>
+</html>

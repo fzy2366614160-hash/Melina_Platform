@@ -1,0 +1,18 @@
+{
+  "id": "observatory_refresh",
+  "title": "洞察天下数据刷新",
+  "description": "RSS 抓取、LLM enrichment、入库",
+  "app_id": "news",
+  "role_id": "sys_news_trump",
+  "trigger": "schedule",
+  "schedule_interval_sec": 1800,
+  "refresh_apps": ["news"],
+  "params_schema": {
+    "max_new_items": { "type": "integer", "default": 20 },
+    "llm_limit": { "type": "integer", "default": 8 }
+  },
+  "steps": [
+    { "id": "refresh_data", "type": "tool", "tool_id": "scene_observatory_refresh" },
+    { "id": "refresh", "type": "refresh" }
+  ]
+}

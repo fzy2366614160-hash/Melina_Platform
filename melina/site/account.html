@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>账号 — Melina</title>
+  <link rel="stylesheet" href="/site.css">
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="/">Meli<span>na</span></a>
+    <nav>
+      <a href="/work">工作台</a>
+      <a href="/client">客户端</a>
+      <a href="/account" aria-current="page">账号</a>
+      <a class="pill" href="/account" data-session-pill>登录 / 注册</a>
+    </nav>
+  </header>
+  <main class="page">
+    <section id="gate">
+      <h1>账号</h1>
+      <p class="banner">登录后的密码和桌面程序是同一套。会话大约 7 天，到期要重新输入密码。</p>
+      <div class="split">
+        <form id="login" class="panel">
+          <h2>登录</h2>
+          <label for="login-user">用户名</label>
+          <input id="login-user" autocomplete="username" required>
+          <label for="login-pass">密码</label>
+          <input id="login-pass" type="password" autocomplete="current-password" required>
+          <button class="primary" type="submit">登录</button>
+          <p class="msg" id="login-msg"></p>
+        </form>
+        <form id="reg" class="panel">
+          <h2>注册</h2>
+          <label for="display">怎么称呼你</label>
+          <input id="display" name="display_name" maxlength="40">
+          <label for="username">用户名</label>
+          <input id="username" name="username" required minlength="3" maxlength="32" placeholder="字母、数字或下划线">
+          <label for="password">密码</label>
+          <input id="password" name="password" type="password" required minlength="6" placeholder="至少 6 位">
+          <label for="invite">邀请码</label>
+          <input id="invite" name="invite_code" placeholder="没有要求就留空">
+          <p class="note">用户名使用字母、数字或下划线。密码至少 6 位。没有邀请码时留空。</p>
+          <button class="primary" type="submit">提交注册</button>
+          <p class="msg" id="reg-msg"></p>
+        </form>
+      </div>
+    </section>
+
+    <section id="desk" hidden>
+      <div class="status-line">
+        <h1>我的状态</h1>
+        <button type="button" id="logout">退出登录</button>
+      </div>
+      <section class="panel who-bar">
+        <p class="who" id="who"></p>
+        <p class="status-on" id="who-state">使用中</p>
+      </section>
+      <section class="panel" id="mine-pending" hidden>
+        <ol class="steps">
+          <li>远程后端</li>
+          <li class="on">本地后端已申请</li>
+          <li>等待管理员开通</li>
+        </ol>
+        <h2>本地后端申请已提交</h2>
+        <p class="note">请等待管理员开通。开通前继续使用远程后端。开通后，客户端仍需每 7 天验证一次密码。</p>
+      </section>
+      <section class="panel" id="mine-remote">
+        <h2>数据去处</h2>
+        <p class="status-on" id="mine-head"></p>
+        <p class="note" id="mine-text"></p>
+        <button type="button" class="primary" id="local-apply" hidden>申请本地后端</button>
+        <p class="msg" id="mine-msg"></p>
+      </section>
+      <section class="panel" id="drive-panel">
+        <h2>云盘</h2>
+        <p class="status-on" id="drive-head"></p>
+        <p class="note" id="drive-text"></p>
+        <button type="button" class="primary" id="drive-apply" hidden>申请云盘</button>
+        <div id="drive-box" hidden>
+          <label for="drive-file">上传文件</label>
+          <input id="drive-file" type="file">
+          <button type="button" class="primary" id="drive-upload">上传到云盘</button>
+          <div id="drive-list"></div>
+        </div>
+        <p class="msg" id="drive-msg"></p>
+      </section>
+      <div id="admin" hidden>
+        <h2>账号与权限</h2>
+        <p class="banner" id="mount-state">正在看远程后端有没有挂上。</p>
+        <p class="note">角色只有管理员、测试、用户。新注册默认走远程后端。开通本地之后，对方的数据才留在自己的电脑上。停用会让下次校验登录失效。</p>
+        <p class="msg" id="admin-msg"></p>
+        <div class="panel" id="user-table"></div>
+        <div class="panel" id="access-editor" hidden>
+          <h3>权限</h3>
+          <label for="access-user">要配置的账号</label>
+          <select id="access-user"></select>
+          <label for="access-role">角色</label>
+          <select id="access-role"></select>
+          <div id="access-pages"></div>
+          <button type="button" class="primary" id="access-save">保存权限</button>
+          <p class="note">保存后，对方重新登录才按新的页面生效。主页不能拿掉。</p>
+        </div>
+
+        <h2>发包</h2>
+        <p class="note">包是空的，没有个人数据。公网这台机器没有源码时，用上传 zip。</p>
+        <section class="panel">
+          <label for="rel-kind">哪一种包</label>
+          <select id="rel-kind">
+            <option value="client">前端包</option>
+            <option value="local">本地前后端</option>
+          </select>
+          <label for="rel-version">版本号</label>
+          <input id="rel-version" placeholder="0.1.1">
+          <label for="rel-notes">更新说明</label>
+          <input id="rel-notes" placeholder="这次改了什么">
+          <div class="split">
+            <div class="release-card">
+              <h3>让服务器自己打包并发布</h3>
+              <p class="note">只有这台机器上有客户端源码时才能自动打包。</p>
+              <button type="button" class="primary" id="rel-build">自动打包并发布</button>
+            </div>
+            <div class="release-card">
+              <h3>上传 zip 再发布</h3>
+              <label for="rel-file">拖一个 zip 到这里，或选择文件</label>
+              <input id="rel-file" type="file" accept=".zip,application/zip">
+              <button type="button" id="rel-upload">上传并发布</button>
+            </div>
+          </div>
+          <p class="msg" id="rel-msg"></p>
+          <div id="rel-list"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <script src="/site.js"></script>
+  <script>
+    let accessCatalog = null;
+    let accessUsers = [];
+
+    function paintWho() {
+      const user = readSession().user;
+      const desk = document.getElementById("desk");
+      const admin = document.getElementById("admin");
+      const gate = document.getElementById("gate");
+      if (!user) {
+        desk.hidden = true;
+        admin.hidden = true;
+        if (gate) gate.hidden = false;
+        return;
+      }
+      desk.hidden = false;
+      if (gate) gate.hidden = true;
+      document.getElementById("who").textContent = "称呼：" + (user.display_name || user.username || "")
+        + "　　角色：" + (user.role_label || user.role || "");
+      paintMine(user);
+      admin.hidden = user.role !== "admin";
+      if (user.role === "admin") {
+        loadUsers().then(loadAccessEditor).catch(err => showMessage("admin-msg", err.message, true));
+        loadReleaseList();
+        api("/api/system/remote").then(info => {
+          document.getElementById("mount-state").textContent = info.detail || "";
+        }).catch(err => {
+          document.getElementById("mount-state").textContent = err.message;
+        });
+      }
+    }
+
+    function paintMine(user) {
+      const mode = user.local_backend || "remote";
+      const text = {
+        granted: "业务数据留在自己的电脑上。客户端每 7 天仍要在 Melina 上验证一次密码。",
+        pending: "开通前继续使用远程后端。",
+        remote: "默认走远程后端，内容挂在主人家里的机器上。程序和数据分开，安装包里不含笔记和聊天记录。客户端约每 7 天验证一次密码。"
+      };
+      const heads = {
+        granted: "已开通本地后端",
+        pending: "本地后端申请已提交",
+        remote: "正在使用远程后端"
+      };
+      document.getElementById("mine-pending").hidden = mode !== "pending";
+      document.getElementById("mine-head").textContent = heads[mode] || heads.remote;
+      document.getElementById("mine-text").textContent = text[mode] || text.remote;
+      document.getElementById("local-apply").hidden = user.role === "admin" || mode !== "remote";
+      paintDrive(user);
+    }
+
+    function paintDrive(user) {
+      const mode = user.cloud_drive || "off";
+      const heads = { granted: "云盘已开通", pending: "云盘申请已提交", off: "还没有开通云盘" };
+      const texts = {
+        granted: "文件按账号分开，存在云端后端。别人看不到你的文件。",
+        pending: "请等待管理员开通。开通前不能上传或下载。",
+        off: "登录后可以申请。管理员开通后才能使用。"
+      };
+      document.getElementById("drive-head").textContent = heads[mode] || heads.off;
+      document.getElementById("drive-text").textContent = texts[mode] || texts.off;
+      document.getElementById("drive-apply").hidden = user.role === "admin" || mode !== "off";
+      document.getElementById("drive-box").hidden = mode !== "granted";
+      if (mode === "granted") loadDrive();
+    }
+
+    async function loadDrive() {
+      const host = document.getElementById("drive-list");
+      try {
+        const data = await api("/api/cloud-drive/files");
+        const files = data.files || [];
+        if (!files.length) {
+          host.innerHTML = "<p class='note'>云盘是空的。</p>";
+          return;
+        }
+        host.innerHTML = files.map(item =>
+          "<p>" + esc(item.name) + "　" + esc(String(item.size || 0)) + " 字节 "
+          + "<button type='button' data-down='" + esc(item.name) + "'>下载</button> "
+          + "<button type='button' data-del='" + esc(item.name) + "'>删除</button></p>"
+        ).join("");
+        host.querySelectorAll("button[data-down]").forEach(btn => {
+          btn.addEventListener("click", () => downloadDrive(btn.dataset.down));
+        });
+        host.querySelectorAll("button[data-del]").forEach(btn => {
+          btn.addEventListener("click", () => deleteDrive(btn.dataset.del));
+        });
+      } catch (err) {
+        host.innerHTML = "";
+        showMessage("drive-msg", err.message, true);
+      }
+    }
+
+    async function downloadDrive(name) {
+      try {
+        const res = await fetch("/api/cloud-drive/files/" + encodeURIComponent(name), { headers: authHeaders() });
+        if (!res.ok) {
+          const data = await res.json().catch(() => ({}));
+          throw new Error(data.detail || "下载失败");
+        }
+        const blob = await res.blob();
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = name;
+        link.click();
+        URL.revokeObjectURL(url);
+      } catch (err) {
+        showMessage("drive-msg", err.message, true);
+      }
+    }
+
+    async function deleteDrive(name) {
+      try {
+        await api("/api/cloud-drive/files/" + encodeURIComponent(name), { method: "DELETE" });
+        showMessage("drive-msg", "已删除。", false);
+        await loadDrive();
+      } catch (err) {
+        showMessage("drive-msg", err.message, true);
+      }
+    }
+
+    function paintUsers(users) {
+      const host = document.getElementById("user-table");
+      if (!users.length) {
+        host.innerHTML = "<p class='note'>还没有用户。</p>";
+        return;
+      }
+      const rows = users.map(u => {
+        const state = u.pending ? "待开通" : (u.disabled ? "已停用" : "使用中");
+        const cls = u.pending ? "status-wait" : (u.disabled ? "status-off" : "status-on");
+        const next = u.disabled || u.pending;
+        const label = next ? "开通" : "停用";
+        const localText = { granted: "本地", pending: "申请本地", remote: "远程" }[u.local_backend] || "远程";
+        const toLocal = u.local_backend === "granted" ? "remote" : "granted";
+        const localBtn = u.role === "admin" ? "" : "<button type='button' data-local='" + esc(u.id) + "' data-to='" + toLocal + "'>" + (toLocal === "granted" ? "开通本地" : "改回远程") + "</button>";
+        const driveText = { granted: "已开通", pending: "申请云盘", off: "未开通" }[u.cloud_drive] || "未开通";
+        const toDrive = u.cloud_drive === "granted" ? "off" : "granted";
+        const driveBtn = u.role === "admin" ? "" : "<button type='button' data-drive='" + esc(u.id) + "' data-to='" + toDrive + "'>" + (toDrive === "granted" ? "开通云盘" : "关闭云盘") + "</button>";
+        return "<tr><td>" + esc(u.display_name || u.username) + "</td><td>" + esc(u.username) + "</td>"
+          + "<td>" + esc(u.role_label || u.role || "") + "</td>"
+          + "<td class='" + cls + "'>" + state + "</td>"
+          + "<td>" + localText + "</td>"
+          + "<td>" + driveText + "</td>"
+          + "<td><button type='button' data-id='" + esc(u.id) + "' data-enable='" + (next ? "1" : "0") + "'>" + label + "</button> " + localBtn + " " + driveBtn + "</td></tr>";
+      }).join("");
+      host.innerHTML = "<table><thead><tr><th>称呼</th><th>用户名</th><th>角色</th><th>状态</th><th>数据去处</th><th>云盘</th><th>操作</th></tr></thead><tbody>" + rows + "</tbody></table>";
+      host.querySelectorAll("button[data-id]").forEach(btn => {
+        btn.addEventListener("click", () => toggleUser(btn.dataset.id, btn.dataset.enable === "1"));
+      });
+      host.querySelectorAll("button[data-local]").forEach(btn => {
+        btn.addEventListener("click", () => setLocal(btn.dataset.local, btn.dataset.to));
+      });
+      host.querySelectorAll("button[data-drive]").forEach(btn => {
+        btn.addEventListener("click", () => setDrive(btn.dataset.drive, btn.dataset.to));
+      });
+    }
+
+    async function loadUsers() {
+      const selected = document.getElementById("access-user").value;
+      accessUsers = await api("/api/users");
+      paintUsers(accessUsers);
+      const editor = document.getElementById("access-editor");
+      if (editor.hidden || !accessCatalog) return;
+      const userSel = document.getElementById("access-user");
+      userSel.innerHTML = accessUsers.map((user, index) =>
+        "<option value='" + index + "'>" + esc(user.display_name || user.username) + "</option>"
+      ).join("");
+      if (selected) userSel.value = selected;
+      paintAccessForm();
+    }
+
+    async function setDrive(id, mode) {
+      try {
+        await api("/api/users/" + encodeURIComponent(id), { method: "PATCH", json: { cloud_drive: mode } });
+        showMessage("admin-msg", mode === "granted" ? "已开通云盘。" : "已关闭云盘。", false);
+        await loadUsers();
+      } catch (err) {
+        showMessage("admin-msg", err.message, true);
+      }
+    }
+
+    async function setLocal(id, mode) {
+      try {
+        await api("/api/users/" + encodeURIComponent(id), { method: "PATCH", json: { local_backend: mode } });
+        showMessage("admin-msg", mode === "granted" ? "已开通本地后端。" : "已改回远程后端。", false);
+        await loadUsers();
+      } catch (err) {
+        showMessage("admin-msg", err.message, true);
+      }
+    }
+
+    async function toggleUser(id, enable) {
+      try {
+        await api("/api/users/" + encodeURIComponent(id), { method: "PATCH", json: { disabled: !enable } });
+        showMessage("admin-msg", enable ? "已开通。" : "已停用。", false);
+        await loadUsers();
+      } catch (err) {
+        showMessage("admin-msg", err.message, true);
+      }
+    }
+
+    async function loadAccessEditor() {
+      accessCatalog = await api("/api/auth/catalog");
+      document.getElementById("access-role").innerHTML = (accessCatalog.roles || []).map(role =>
+        "<option value='" + esc(role.id) + "'>" + esc(role.label) + "</option>"
+      ).join("");
+      document.getElementById("access-user").innerHTML = accessUsers.map((user, index) =>
+        "<option value='" + index + "'>" + esc(user.display_name || user.username) + "</option>"
+      ).join("");
+      document.getElementById("access-editor").hidden = false;
+      paintAccessForm();
+    }
+
+    function paintAccessForm() {
+      const user = accessUsers[Number(document.getElementById("access-user").value)] || null;
+      const host = document.getElementById("access-pages");
+      if (!user || !accessCatalog) {
+        host.innerHTML = "";
+        return;
+      }
+      document.getElementById("access-role").value = user.role || "user";
+      const admin = user.role === "admin";
+      host.innerHTML = (accessCatalog.pages || []).map(page => {
+        const on = admin || (user.pages || []).indexOf(page.id) >= 0;
+        const tabs = (page.tabs || []).map(tab => {
+          const allowed = (user.tabs || {})[page.id];
+          const checked = admin || !allowed || allowed.indexOf(tab.id) >= 0;
+          return "<label class='tab-row'><input type='checkbox' data-page='" + esc(page.id) + "' data-tab='" + esc(tab.id) + "'"
+            + (checked ? " checked" : "") + (admin ? " disabled" : "") + "> " + esc(tab.title) + "</label>";
+        }).join("");
+        return "<div class='page-block'><label><input type='checkbox' data-page='" + esc(page.id) + "' data-page-box='1'"
+          + (on ? " checked" : "") + (admin || page.locked ? " disabled" : "") + "> " + esc(page.title) + "</label>" + tabs + "</div>";
+      }).join("");
+    }
+
+    async function loadReleaseList() {
+      const info = await api("/release.json");
+      const host = document.getElementById("rel-list");
+      const listed = Array.isArray(info.versions) ? info.versions : [];
+      const localListed = info.local && Array.isArray(info.local.versions) ? info.local.versions : [];
+      const rows = listed.map(item => ({ ...item, kind: "client", current: item.version === info.version }))
+        .concat(localListed.map(item => ({ ...item, kind: "local", current: item.version === (info.local && info.local.version) })));
+      host.innerHTML = "<table><thead><tr><th>版本</th><th>类型</th><th>更新说明</th><th>时间</th><th>操作</th></tr></thead><tbody>"
+        + rows.map(item =>
+          "<tr><td>" + esc(item.version) + (item.current ? " <span class='status-on'>当前版本</span>" : "") + "</td><td>"
+          + (item.kind === "local" ? "本地包" : "前端包") + "</td><td>" + esc(item.notes || "") + "</td><td>"
+          + esc(String(item.created_at || "").slice(0, 10)) + "</td><td><button type='button' data-ver='"
+          + esc(item.version) + "' data-kind='" + esc(item.kind) + "'>设为当前</button></td></tr>"
+        ).join("") + "</tbody></table>";
+      host.querySelectorAll("button[data-ver]").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          try {
+            await api("/api/releases/current", { method: "POST", json: { version: btn.dataset.ver, kind: btn.dataset.kind } });
+            showMessage("rel-msg", btn.dataset.ver + " 已是当前版本。", false);
+            await loadReleaseList();
+          } catch (err) {
+            showMessage("rel-msg", err.message, true);
+          }
+        });
+      });
+    }
+
+    document.getElementById("login").addEventListener("submit", async (ev) => {
+      ev.preventDefault();
+      showMessage("login-msg", "正在核对…", false);
+      try {
+        const data = await api("/api/auth/login", {
+          method: "POST",
+          json: {
+            username: document.getElementById("login-user").value.trim(),
+            password: document.getElementById("login-pass").value
+          }
+        });
+        saveSession(data.token || "", data.user || null);
+        document.getElementById("login-pass").value = "";
+        showMessage("login-msg", "已登录。", false);
+        paintWho();
+      } catch (err) {
+        const text = String(err.message || "");
+        showMessage("login-msg", text.indexOf("tunnel") >= 0 || text.indexOf("offline") >= 0 ? "家里的服务器没连上。" : text, true);
+      }
+    });
+
+    document.getElementById("reg").addEventListener("submit", async (ev) => {
+      ev.preventDefault();
+      const form = ev.currentTarget;
+      showMessage("reg-msg", "正在提交…", false);
+      try {
+        const data = await api("/api/auth/register", {
+          method: "POST",
+          json: {
+            username: form.username.value.trim(),
+            password: form.password.value,
+            display_name: form.display_name.value.trim(),
+            invite_code: form.invite_code.value.trim()
+          }
+        });
+        form.password.value = "";
+        showMessage("reg-msg", data.pending ? "已提交，等开通后才能登录。" : "已开通，可以登录。", false);
+      } catch (err) {
+        const text = String(err.message || "");
+        showMessage("reg-msg", text.indexOf("tunnel") >= 0 || text.indexOf("offline") >= 0 ? "家里的服务器没连上。" : text, true);
+      }
+    });
+
+    document.getElementById("drive-apply").addEventListener("click", async () => {
+      try {
+        const saved = await api("/api/auth/cloud-drive/apply", { method: "POST" });
+        const session = readSession();
+        saveSession(session.token, saved);
+        showMessage("drive-msg", "已提交云盘申请。", false);
+        paintWho();
+      } catch (err) {
+        showMessage("drive-msg", err.message, true);
+      }
+    });
+    document.getElementById("drive-upload").addEventListener("click", async () => {
+      const input = document.getElementById("drive-file");
+      const file = input.files && input.files[0];
+      if (!file) {
+        showMessage("drive-msg", "先选择一个文件。", true);
+        return;
+      }
+      const body = new FormData();
+      body.append("file", file);
+      try {
+        const res = await fetch("/api/cloud-drive/files", { method: "POST", headers: authHeaders(), body });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.detail || "上传失败");
+        input.value = "";
+        showMessage("drive-msg", "已上传。", false);
+        await loadDrive();
+      } catch (err) {
+        showMessage("drive-msg", err.message, true);
+      }
+    });
+    document.getElementById("local-apply").addEventListener("click", async () => {
+      try {
+        const saved = await api("/api/auth/local-backend/apply", { method: "POST" });
+        const session = readSession();
+        saveSession(session.token, saved);
+        showMessage("mine-msg", "已提交申请。", false);
+        paintWho();
+      } catch (err) {
+        showMessage("mine-msg", err.message, true);
+      }
+    });
+    document.getElementById("logout").addEventListener("click", () => {
+      clearSession();
+      paintWho();
+    });
+    document.getElementById("access-user").addEventListener("change", paintAccessForm);
+    document.getElementById("access-role").addEventListener("change", () => {
+      const user = accessUsers[Number(document.getElementById("access-user").value)];
+      if (!user) return;
+      user.role = document.getElementById("access-role").value;
+      const defaults = ((accessCatalog || {}).defaults || {})[user.role];
+      if (user.role === "admin") {
+        user.pages = (accessCatalog.pages || []).map(page => page.id);
+      } else if (defaults) {
+        user.pages = defaults.pages.slice();
+        user.tabs = defaults.tabs;
+      }
+      paintAccessForm();
+    });
+    document.getElementById("access-save").addEventListener("click", async () => {
+      const user = accessUsers[Number(document.getElementById("access-user").value)];
+      if (!user) return;
+      const role = document.getElementById("access-role").value;
+      const payload = { roles: [role] };
+      if (role !== "admin") {
+        const pages = [];
+        const tabs = {};
+        document.querySelectorAll("#access-pages input[data-page-box]").forEach(box => {
+          if (box.checked || box.disabled) pages.push(box.dataset.page);
+        });
+        document.querySelectorAll("#access-pages input[data-tab]").forEach(box => {
+          if (pages.indexOf(box.dataset.page) < 0) return;
+          tabs[box.dataset.page] = tabs[box.dataset.page] || [];
+          if (box.checked) tabs[box.dataset.page].push(box.dataset.tab);
+        });
+        payload.pages = pages;
+        payload.tabs = tabs;
+      }
+      try {
+        const saved = await api("/api/users/" + encodeURIComponent(user.id), { method: "PATCH", json: payload });
+        accessUsers[Number(document.getElementById("access-user").value)] = saved;
+        showMessage("admin-msg", "权限已保存。对方重新登录后生效。", false);
+        await loadUsers();
+      } catch (err) {
+        showMessage("admin-msg", err.message, true);
+      }
+    });
+    document.getElementById("rel-build").addEventListener("click", async () => {
+      const version = document.getElementById("rel-version").value.trim();
+      if (!version) {
+        showMessage("rel-msg", "先写版本号。", true);
+        return;
+      }
+      showMessage("rel-msg", "服务器正在打包，这一步要等一会儿。", false);
+      try {
+        await api("/api/releases/build", {
+          method: "POST",
+          json: { version, notes: document.getElementById("rel-notes").value.trim() }
+        });
+        showMessage("rel-msg", version + " 已放进仓库。客户端页可以下载。", false);
+        await loadReleaseList();
+      } catch (err) {
+        showMessage("rel-msg", err.message, true);
+      }
+    });
+    document.getElementById("rel-upload").addEventListener("click", async () => {
+      const version = document.getElementById("rel-version").value.trim();
+      const file = document.getElementById("rel-file").files[0];
+      if (!version || !file) {
+        showMessage("rel-msg", "需要版本号和一个 zip。", true);
+        return;
+      }
+      const body = new FormData();
+      body.append("version", version);
+      body.append("kind", document.getElementById("rel-kind").value);
+      body.append("notes", document.getElementById("rel-notes").value.trim());
+      body.append("file", file);
+      showMessage("rel-msg", "正在上传…", false);
+      try {
+        const res = await fetch("/api/releases/upload", { method: "POST", headers: authHeaders(), body });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.detail || "上传失败");
+        showMessage("rel-msg", version + " 已上传。", false);
+        await loadReleaseList();
+      } catch (err) {
+        showMessage("rel-msg", err.message, true);
+      }
+    });
+    if (readSession().token) {
+      api("/api/auth/me").then(user => {
+        saveSession(readSession().token, user);
+        paintWho();
+      }).catch(() => {
+        clearSession();
+        paintWho();
+      });
+    }
+  </script>
+</body>
+</html>

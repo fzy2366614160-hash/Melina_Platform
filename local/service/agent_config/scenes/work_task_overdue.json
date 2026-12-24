@@ -1,0 +1,15 @@
+{
+  "id": "work_task_overdue",
+  "title": "延期",
+  "description": "列出过期还没完成的大任务，并问要继续、改期还是拆开。不自动关闭。",
+  "app_id": "work_system",
+  "role_id": "sys_work_helper",
+  "trigger": "manual",
+  "refresh_apps": [],
+  "params_schema": {},
+  "prompt_template_id": "work_task_overdue",
+  "steps": [
+    { "id": "brief", "type": "tool", "tool_id": "scene_work_task_brief", "args": { "mode": "overdue" } },
+    { "id": "reply", "type": "llm", "prompt_template_id": "work_task_overdue", "role_id": "sys_work_helper" }
+  ]
+}

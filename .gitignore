@@ -1,0 +1,70 @@
+# Python
+.venv/
+.venv-dogwatch/
+dogwatch_setup.log
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.cache/
+
+# Secrets and local credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+secrets.json
+**/cursor_local.json
+local/data/cursor_local.json
+net_backend/data/cursor_local.json
+
+# Runtime and user data. Do not commit notes, chats, accounts, or keys.
+local/data/
+net_backend/data/
+/data/
+backup/
+
+# Nested clones used as word-list sources; they contain their own .git
+local/frontend/app/apps/english_learning/data/_src/ielts/
+local/frontend/app/apps/english_learning/data/_src/mahavivo/
+
+# Dog-watch media and model weights
+*.pt
+*.engine
+*.onnx
+
+# Frontend / Node
+frontend/node_modules/
+node_modules/
+
+# Local tool and editor config
+.workbuddy/
+.cursor/
+.idea/
+.vscode/
+*.swp
+
+# Packaged and generated build output
+dist/
+build/
+*.spec.bak
+*.manifest
+*.exe
+*.pkg
+*.pyz
+
+# Logs and OS files
+*.log
+Thumbs.db
+.DS_Store

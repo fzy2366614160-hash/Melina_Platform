@@ -1,0 +1,20 @@
+# PySide2 桌面端
+PySide2>=5.15
+openai>=1.0
+httpx>=0.27
+markdown-it-py>=3.0
+python-pptx>=0.6.23
+Pillow>=10.0
+# 英语阅读：RSS 与网页解析。抓取本身用上面的 httpx，安装包里没有 requests。
+feedparser>=6.0
+beautifulsoup4>=4.12
+# 英语模块扩展：爬虫客户端 / 截图 / 录音录屏 / 热键 / TTS
+playwright>=1.40
+mss>=9.0
+sounddevice>=0.4
+soundfile>=0.12
+imageio-ffmpeg>=0.4
+opencv-python>=4.8,<4.12
+keyboard>=0.13
+edge-tts>=6.1
+faster-whisper>=1.1.0

@@ -1,0 +1,21 @@
+{
+  "id": "daily_report",
+  "title": "生成日报",
+  "description": "按进度提交记录生成中文日报并写入 daily_reports",
+  "app_id": "work_system",
+  "role_id": "sys_work_helper",
+  "trigger": "manual",
+  "refresh_apps": ["work_system", "task_mgmt"],
+  "params_schema": {
+    "kind": { "type": "string", "enum": ["daily", "company", "normal"], "default": "company" },
+    "report_date": { "type": "string", "description": "YYYY-MM-DD，可空则按 16:00 规则" },
+    "todo_tab": { "type": "string", "description": "routine|work|growth|misc，可选" }
+  },
+  "prompt_template_id": "daily_report_user",
+  "steps": [
+    { "id": "fetch_sources", "type": "tool", "tool_id": "scene_daily_report_collect" },
+    { "id": "generate", "type": "llm", "prompt_template_id": "daily_report_user", "role_id": "sys_task_helper" },
+    { "id": "save", "type": "tool", "tool_id": "scene_daily_report_save" },
+    { "id": "refresh", "type": "refresh" }
+  ]
+}

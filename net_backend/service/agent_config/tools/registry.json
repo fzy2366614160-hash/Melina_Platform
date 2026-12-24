@@ -1,0 +1,740 @@
+{
+  "version": 1,
+  "tools": [
+    {
+      "id": "get_time_info",
+      "group": "demo",
+      "description": "返回当前时间信息",
+      "refresh_apps": [],
+      "permissions": [
+        "chat"
+      ],
+      "retry_policy": {
+        "max_attempts": 1
+      },
+      "risk": "read"
+    },
+    {
+      "id": "load_skill",
+      "group": "runtime",
+      "description": "动态加载 Skill 到上下文",
+      "refresh_apps": [],
+      "permissions": [
+        "chat"
+      ],
+      "retry_policy": {
+        "max_attempts": 1
+      },
+      "risk": "read"
+    },
+    {
+      "id": "mcp_tasks_query_day",
+      "group": "tasks",
+      "description": "按日期查询任务",
+      "refresh_apps": [],
+      "permissions": [
+        "chat",
+        "scene"
+      ],
+      "retry_policy": {
+        "max_attempts": 2
+      },
+      "risk": "read"
+    },
+    {
+      "id": "mcp_tasks_query_progress_logs",
+      "group": "tasks",
+      "description": "查询进度提交记录",
+      "refresh_apps": [],
+      "permissions": [
+        "chat",
+        "scene"
+      ],
+      "retry_policy": {
+        "max_attempts": 2
+      },
+      "risk": "read"
+    },
+    {
+      "id": "mcp_tasks_create",
+      "group": "tasks",
+      "description": "创建任务",
+      "refresh_apps": [
+        "task_mgmt"
+      ],
+      "permissions": [
+        "chat"
+      ],
+      "retry_policy": {
+        "max_attempts": 1
+      },
+      "risk": "write"
+    },
+    {
+      "id": "mcp_tasks_set_progress",
+      "group": "tasks",
+      "description": "更新任务进度",
+      "refresh_apps": [
+        "task_mgmt"
+      ],
+      "permissions": [
+        "chat"
+      ],
+      "retry_policy": {
+        "max_attempts": 1
+      },
+      "risk": "write"
+    },
+    {
+      "id": "mcp_tasks_ingest_day_list",
+      "group": "tasks",
+      "description": "把今日编号清单归并进任务板",
+      "refresh_apps": [
+      "task_mgmt"
+    ],
+    "permissions": [
+      "chat"
+    ],
+    "retry_policy": {
+      "max_attempts": 1
+    },
+    "risk": "write"
+  },
+  {
+    "id": "mcp_tasks_list_today",
+      "group": "tasks",
+      "description": "列出今日任务板",
+      "refresh_apps": [],
+      "permissions": [
+        "chat"
+      ],
+      "retry_policy": {
+        "max_attempts": 1
+      },
+      "risk": "read"
+    },
+    {
+      "id": "mcp_tasks_routine_list",
+      "group": "tasks",
+      "description": "列出已保存的作息方案",
+      "refresh_apps": [],
+      "permissions": ["chat"],
+      "retry_policy": {"max_attempts": 1},
+      "risk": "read"
+    },
+    {
+      "id": "mcp_tasks_routine_get_day",
+      "group": "tasks",
+      "description": "读取某一天的作息时间轴",
+      "refresh_apps": [],
+      "permissions": ["chat"],
+      "retry_policy": {"max_attempts": 1},
+      "risk": "read"
+    },
+    {
+      "id": "mcp_tasks_routine_save",
+      "group": "tasks",
+      "description": "保存作息原文，并可铺到连续几天",
+      "refresh_apps": ["task_mgmt", "scratchpad"],
+      "permissions": ["chat"],
+      "retry_policy": {"max_attempts": 1},
+      "risk": "write"
+    },
+    {
+      "id": "mcp_tasks_routine_apply",
+      "group": "tasks",
+      "description": "把已保存的作息方案铺到连续几天",
+      "refresh_apps": ["task_mgmt", "scratchpad"],
+      "permissions": ["chat"],
+      "retry_policy": {"max_attempts": 1},
+      "risk": "write"
+    },
+    {
+      "id": "mcp_tasks_log_work",
+      "group": "tasks",
+      "description": "记录随手工作进展",
+      "refresh_apps": [
+        "task_mgmt"
+      ],
+      "permissions": [
+        "chat"
+      ],
+      "retry_policy": {
+        "max_attempts": 1
+      },
+      "risk": "write"
+    },
+    {
+      "id": "mcp_tasks_complete_match",
+      "group": "tasks",
+      "description": "按原话完成任务",
+      "refresh_apps": [
+        "task_mgmt"
+      ],
+      "permissions": [
+        "chat"
+      ],
+      "retry_policy": {
+        "max_attempts": 1
+      },
+      "risk": "write"
+    },
+    {
+      "id": "mcp_tasks_get_daily_report",
+      "group": "tasks",
+      "description": "读取已保存日报",
+      "refresh_apps": [],
+      "permissions": [
+        "chat",
+        "scene"
+      ],
+      "retry_policy": {
+        "max_attempts": 2
+      },
+      "risk": "read"
+    },
+    {
+      "id": "mcp_kb_search",
+      "group": "knowledge",
+      "description": "知识库搜索",
+      "refresh_apps": [
+        "knowledge"
+      ],
+      "permissions": [
+        "chat"
+      ],
+      "retry_policy": {
+        "max_attempts": 2
+      },
+      "risk": "read"
+    },
+    {
+      "id": "mcp_notebook_list",
+      "group": "notebook",
+      "description": "列出作用域文件夹目录树",
+      "refresh_apps": [],
+      "permissions": [
+        "chat"
+      ],
+      "retry_policy": {
+        "max_attempts": 2
+      },
+      "risk": "read"
+    },
+    {
+      "id": "mcp_notebook_create_folder",
+      "group": "notebook",
+      "description": "新建子文件夹",
+      "refresh_apps": [
+        "scratchpad"
+      ],
+      "permissions": [
+        "chat"
+      ],
+      "retry_policy": {
+        "max_attempts": 1
+      },
+      "risk": "write"
+    },
+    {
+      "id": "mcp_notebook_create_document",
+      "group": "notebook",
+      "description": "新建文档并写入初始正文",
+      "refresh_apps": [
+        "scratchpad"
+      ],
+      "permissions": [
+        "chat"
+      ],
+      "retry_policy": {
+        "max_attempts": 1
+      },
+      "risk": "write"
+    },
+    {
+      "id": "mcp_notebook_read",
+      "group": "notebook",
+      "description": "读取文档正文（可指定 node_id）",
+      "refresh_apps": [],
+      "permissions": [
+        "chat"
+      ],
+      "retry_policy": {
+        "max_attempts": 2
+      },
+      "risk": "read"
+    },
+    {
+      "id": "mcp_notebook_write_document",
+      "group": "notebook",
+      "description": "写入/覆盖文档正文",
+      "refresh_apps": [
+        "scratchpad"
+      ],
+      "permissions": [
+        "chat"
+      ],
+      "retry_policy": {
+        "max_attempts": 1
+      },
+      "risk": "write"
+    },
+    {
+      "id": "mcp_notebook_rename_node",
+      "group": "notebook",
+      "description": "重命名文件夹或文档",
+      "refresh_apps": [
+        "scratchpad"
+      ],
+      "permissions": [
+        "chat"
+      ],
+      "retry_policy": {
+        "max_attempts": 1
+      },
+      "risk": "write"
+    },
+    {
+      "id": "mcp_notebook_delete_node",
+      "group": "notebook",
+      "description": "删除文件夹或文档",
+      "refresh_apps": [
+        "scratchpad"
+      ],
+      "permissions": [
+        "chat"
+      ],
+      "retry_policy": {
+        "max_attempts": 1
+      },
+      "risk": "delete"
+    },
+    {
+      "id": "mcp_notebook_propose_edit",
+      "group": "notebook",
+      "description": "提议文稿修改（diff 预览，Accept 后生效）",
+      "refresh_apps": [
+        "scratchpad"
+      ],
+      "permissions": [
+        "chat"
+      ],
+      "retry_policy": {
+        "max_attempts": 1
+      },
+      "risk": "write"
+    },
+    {
+      "id": "scene_daily_report_collect",
+      "group": "scene",
+      "description": "Scene：收集日报数据源",
+      "refresh_apps": [],
+      "permissions": [
+        "scene"
+      ],
+      "retry_policy": {
+        "max_attempts": 1
+      },
+      "risk": "read"
+    },
+    {
+      "id": "scene_daily_report_save",
+      "group": "scene",
+      "description": "Scene：保存日报",
+      "refresh_apps": [
+        "task_mgmt"
+      ],
+      "permissions": [
+        "scene"
+      ],
+      "retry_policy": {
+        "max_attempts": 1
+      },
+      "risk": "write"
+    },
+    {
+      "id": "scene_work_task_brief",
+      "group": "scene",
+      "description": "Scene：整理工作大任务和随手条的短材料，只读",
+      "refresh_apps": [],
+      "permissions": [
+        "scene"
+      ],
+      "retry_policy": {
+        "max_attempts": 1
+      },
+      "risk": "read"
+    },
+    {
+      "id": "scene_observatory_refresh",
+      "group": "scene",
+      "description": "Scene：洞察天下数据刷新",
+      "refresh_apps": [
+        "news"
+      ],
+      "permissions": [
+        "scene"
+      ],
+      "retry_policy": {
+        "max_attempts": 1
+      },
+      "risk": "write"
+    },
+    {
+      "id": "scene_ppt_analyze_text",
+      "group": "scene",
+      "description": "Scene：PPT 文本分析",
+      "refresh_apps": [],
+      "permissions": [
+        "scene"
+      ],
+      "retry_policy": {
+        "max_attempts": 1
+      },
+      "risk": "read"
+    },
+    {
+      "id": "scene_ppt_plan_slides",
+      "group": "scene",
+      "description": "Scene：PPT 分页与 Layout 分配",
+      "refresh_apps": [],
+      "permissions": [
+        "scene"
+      ],
+      "retry_policy": {
+        "max_attempts": 1
+      },
+      "risk": "read"
+    },
+    {
+      "id": "scene_ppt_match_images",
+      "group": "scene",
+      "description": "Scene：PPT 图片弱匹配",
+      "refresh_apps": [],
+      "permissions": [
+        "scene"
+      ],
+      "retry_policy": {
+        "max_attempts": 1
+      },
+      "risk": "read"
+    },
+    {
+      "id": "scene_ppt_render",
+      "group": "scene",
+      "description": "Scene：PPT 渲染为 pptx",
+      "refresh_apps": [
+        "ppt_studio"
+      ],
+      "permissions": [
+        "scene"
+      ],
+      "retry_policy": {
+        "max_attempts": 1
+      },
+      "risk": "write"
+    },
+    {
+      "id": "mcp_ppt_get_project",
+      "group": "ppt",
+      "description": "读取 PPT 项目 Slide Structure",
+      "refresh_apps": [],
+      "permissions": [
+        "chat",
+        "scene"
+      ],
+      "retry_policy": {
+        "max_attempts": 2
+      },
+      "risk": "read"
+    },
+    {
+      "id": "mcp_ppt_plan_from_text",
+      "group": "ppt",
+      "description": "从文本生成 Slide Plan",
+      "refresh_apps": [],
+      "permissions": [
+        "chat"
+      ],
+      "retry_policy": {
+        "max_attempts": 1
+      },
+      "risk": "read"
+    },
+    {
+      "id": "mcp_personal_get",
+      "group": "personal",
+      "description": "读取主任的个人档案、长期计划或数字人形象。",
+      "refresh_apps": [],
+      "permissions": [
+        "chat"
+      ],
+      "retry_policy": {
+        "max_attempts": 1
+      },
+      "risk": "read"
+    },
+    {
+      "id": "mcp_personal_add_note",
+      "group": "personal",
+      "description": "把对主任新了解到的长期信息记进档案（工作/任务习惯/喜好/学习/生活）。只增补，重复的会自动忽略。",
+      "refresh_apps": [
+        "personal"
+      ],
+      "permissions": [
+        "chat"
+      ],
+      "retry_policy": {
+        "max_attempts": 1
+      },
+      "risk": "write"
+    },
+    {
+      "id": "mcp_personal_update_section",
+      "group": "personal",
+      "description": "给档案正文补一段：我会什么、学历、经历、项目与成果。只追加，不删已有句子。",
+      "refresh_apps": [
+        "personal"
+      ],
+      "permissions": [
+        "chat"
+      ],
+      "retry_policy": {
+        "max_attempts": 1
+      },
+      "risk": "write"
+    },
+    {
+      "id": "mcp_personal_set_impression",
+      "group": "personal",
+      "description": "更新你对主任的总体印象。旧印象会保留在历史里。",
+      "refresh_apps": [
+        "personal"
+      ],
+      "permissions": [
+        "chat"
+      ],
+      "retry_policy": {
+        "max_attempts": 1
+      },
+      "risk": "write"
+    },
+    {
+      "id": "mcp_personal_plan_create",
+      "group": "personal",
+      "description": "新建长期计划并附上分步计划。",
+      "refresh_apps": [
+        "personal"
+      ],
+      "permissions": [
+        "chat"
+      ],
+      "retry_policy": {
+        "max_attempts": 1
+      },
+      "risk": "write"
+    },
+    {
+      "id": "mcp_personal_plan_add_steps",
+      "group": "personal",
+      "description": "给已有长期计划追加分步计划，同名步骤会跳过。",
+      "refresh_apps": [
+        "personal"
+      ],
+      "permissions": [
+        "chat"
+      ],
+      "retry_policy": {
+        "max_attempts": 1
+      },
+      "risk": "write"
+    },
+    {
+      "id": "mcp_personal_step_update",
+      "group": "personal",
+      "description": "更新分步计划的状态或说明。",
+      "refresh_apps": [
+        "personal"
+      ],
+      "permissions": [
+        "chat"
+      ],
+      "retry_policy": {
+        "max_attempts": 1
+      },
+      "risk": "write"
+    },
+    {
+      "id": "mcp_personal_step_to_task",
+      "group": "personal",
+      "description": "把某个分步计划建成任务系统里的任务，并互相关联。",
+      "refresh_apps": [
+        "personal",
+        "task_mgmt"
+      ],
+      "permissions": [
+        "chat"
+      ],
+      "retry_policy": {
+        "max_attempts": 1
+      },
+      "risk": "write"
+    },
+    {
+      "id": "mcp_personal_persona_update",
+      "group": "personal",
+      "description": "调整数字人形象的情绪基调、负责的工作或形象设定。",
+      "refresh_apps": [
+        "personal"
+      ],
+      "permissions": [
+        "chat"
+      ],
+      "retry_policy": {
+        "max_attempts": 1
+      },
+      "risk": "write"
+    },
+    {
+      "id": "mcp_personal_plan_delete",
+      "group": "personal",
+      "description": "删除长期计划。只有主任明确要求删除时才调用，必须 confirm=true。",
+      "refresh_apps": [
+        "personal"
+      ],
+      "permissions": [
+        "chat"
+      ],
+      "retry_policy": {
+        "max_attempts": 1
+      },
+      "risk": "delete"
+    },
+    {
+      "id": "code_camp_list_modules",
+      "group": "code_camp",
+      "description": "列出算法模块和场景分支",
+      "refresh_apps": [],
+      "permissions": ["chat"],
+      "retry_policy": {"max_attempts": 1},
+      "risk": "read"
+    },
+    {
+      "id": "code_camp_list_problems",
+      "group": "code_camp",
+      "description": "列出一个模块下的题目",
+      "refresh_apps": [],
+      "permissions": ["chat"],
+      "retry_policy": {"max_attempts": 1},
+      "risk": "read"
+    },
+    {
+      "id": "code_camp_read_problem",
+      "group": "code_camp",
+      "description": "读取题面和学生代码",
+      "refresh_apps": [],
+      "permissions": ["chat"],
+      "retry_policy": {"max_attempts": 1},
+      "risk": "read"
+    },
+    {
+      "id": "code_camp_grade",
+      "group": "code_camp",
+      "description": "运行题目自测",
+      "refresh_apps": [],
+      "permissions": ["chat"],
+      "retry_policy": {"max_attempts": 1},
+      "risk": "read"
+    },
+    {
+      "id": "mcp_websearch_search",
+      "group": "web_search",
+      "description": "调用平台搜索引擎",
+      "refresh_apps": [],
+      "permissions": ["chat"],
+      "retry_policy": {"max_attempts": 1},
+      "risk": "read"
+    },
+    {
+      "id": "mcp_websearch_fetch",
+      "group": "web_search",
+      "description": "用搜索引擎抓取一页正文",
+      "refresh_apps": [],
+      "permissions": ["chat"],
+      "retry_policy": {"max_attempts": 1},
+      "risk": "read"
+    },
+    {
+      "id": "code_camp_list_language",
+      "group": "code_camp",
+      "description": "列出语言训练的知识块",
+      "refresh_apps": [],
+      "permissions": ["chat"],
+      "retry_policy": {"max_attempts": 1},
+      "risk": "read"
+    },
+    {
+      "id": "code_camp_write_chapter",
+      "group": "code_camp",
+      "description": "写入一篇语言知识块和练习",
+      "refresh_apps": ["code_camp_language"],
+      "permissions": ["chat"],
+      "retry_policy": {"max_attempts": 1},
+      "risk": "write"
+    },
+    {
+      "id": "code_camp_add_problem",
+      "group": "code_camp",
+      "description": "在当前模块新加一道带自测的题",
+      "refresh_apps": ["code_camp_practice"],
+      "permissions": ["chat"],
+      "retry_policy": {"max_attempts": 1},
+      "risk": "write"
+    },
+    {
+      "id": "code_camp_create_scenario",
+      "group": "code_camp",
+      "description": "新建场景分支、学习计划和题目",
+      "refresh_apps": ["code_camp_practice"],
+      "permissions": ["chat"],
+      "retry_policy": {"max_attempts": 1},
+      "risk": "write"
+    },
+    {
+      "id": "english_word_groups_list",
+      "group": "english",
+      "description": "查看单词联系组",
+      "refresh_apps": [],
+      "permissions": ["chat"],
+      "retry_policy": {"max_attempts": 1},
+      "risk": "read"
+    },
+    {
+      "id": "english_word_groups_add",
+      "group": "english",
+      "description": "把正在比较的词或同义词补进联系组，已有组只加缺少的词",
+      "refresh_apps": ["english_learning"],
+      "permissions": ["chat"],
+      "retry_policy": {"max_attempts": 1},
+      "risk": "write"
+    },
+    {
+      "id": "mcp_observatory_summary",
+      "group": "news",
+      "description": "读取观察库已存条目，生成近几天新闻总结",
+      "refresh_apps": [],
+      "permissions": ["chat"],
+      "retry_policy": {"max_attempts": 1},
+      "risk": "read"
+    },
+    {
+      "id": "english_word_groups_edit",
+      "group": "english",
+      "description": "编辑联系组的综述和每个词的一句说明",
+      "refresh_apps": ["english_learning"],
+      "permissions": ["chat"],
+      "retry_policy": {"max_attempts": 1},
+      "risk": "write"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+# LLM 个人工作台 — 完整开发环境（PySide 桌面端 + 后端 + 代理）
+# 分模块明细见 requirements/ 目录
+-r requirements/backend.txt
+-r requirements/proxy.txt
