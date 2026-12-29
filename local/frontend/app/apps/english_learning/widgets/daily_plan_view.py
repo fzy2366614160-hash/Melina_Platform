@@ -496,12 +496,6 @@ class ComprehensiveDailyPlanPage(QWidget):
         head.addStretch(1)
         lay.addLayout(head, 0)
 
-        cap = QLabel("数量会先填成已保存的默认。改完只想用于今天，点「生成今日计划」。"
-                     "想以后每天都这样，再点「保存为默认」。单词过滤和两种单词学习在这里只定数量，不选具体的书。")
-        cap.setWordWrap(True)
-        cap.setStyleSheet(label_css(FONT_XS, "#94a3b8"))
-        lay.addWidget(cap, 0)
-
         scroll = QScrollArea()
         scroll.setWidgetResizable(True)
         scroll.setFrameShape(QFrame.NoFrame)
@@ -537,10 +531,6 @@ class ComprehensiveDailyPlanPage(QWidget):
         wb_lay.addWidget(QLabel("词"), 0)
         wb_lay.addStretch(1)
         wb_sec.body.addWidget(wb_row)
-        wb_hint = QLabel("不选具体单词书。之后在任何一本单词书里每过滤一个词，这项就加一。")
-        wb_hint.setWordWrap(True)
-        wb_hint.setStyleSheet(label_css(FONT_XS, "#64748b"))
-        wb_sec.body.addWidget(wb_hint)
         il.addWidget(wb_sec.frame)
 
         # ──2. 生单词：只定数量，并给出库内可学统计──
@@ -868,19 +858,18 @@ class ComprehensiveDailyPlanPage(QWidget):
 
     def _new_word_stat_text(self, summary: Dict[str, Any]) -> str:
         lines = [
-            "单词表里黄星生词共 %d 个，当前可学 %d 个（没被遗忘曲线挡住，也还没进今天的计划）。"
+            "黄星生词共 %d 个，当前可学 %d 个"
             % (summary.get("yellow_total", 0), summary.get("learnable", 0)),
-            "检索库可学 %d 个。同一词在两本书里各算一个，合计只算一个。" % summary.get("search", 0),
+            "检索库可学 %d 个" % summary.get("search", 0),
         ]
         bits = ["%s %d" % (b.get("name") or b.get("id"), b.get("learnable", 0)) for b in summary.get("books") or [] if b.get("learnable")]
         if bits:
             lines.append("各单词书可学：" + "，".join(bits))
-        lines.append("数量定好后，在今日计划里再选单词书或检索库作为来源。")
         return "\n".join(lines)
 
     def _app_word_stat_text(self, summary: Dict[str, int]) -> str:
         return (
-            "应用加强（红星）共 %d 个，当前可学 %d 个。生成时按这个数量自动抽一组，不按单词书挑选。"
+            "红星共 %d 个，当前可学 %d 个"
             % (summary.get("red_total", 0), summary.get("learnable", 0))
         )
 
@@ -966,7 +955,7 @@ class ComprehensiveDailyPlanPage(QWidget):
             tasks.append({
                 "id": "t_wordbook_filter", "kind": "wordbook_filter",
                 "title": "单词书过滤推进", "unit": "词", "target": filter_n, "done": 0,
-                "note": "任意单词书里每过滤一个词，这里加一。", "selected": [],
+                "note": "", "selected": [],
             })
 
         new_n = int(snap.get("new_words") or 0)
@@ -974,7 +963,7 @@ class ComprehensiveDailyPlanPage(QWidget):
             tasks.append({
                 "id": "t_new_words", "kind": "new_words",
                 "title": "生单词学习", "unit": "个", "target": new_n, "done": 0,
-                "note": "只定了数量。点「添加」再选单词书或检索库。同一词不会从两个来源重复加入。",
+                "note": "",
                 "selected": [],
             })
 
@@ -1025,9 +1014,9 @@ class ComprehensiveDailyPlanPage(QWidget):
                 if box is None or not box.isVisible() or not box.isChecked():
                     carry = []
                 topics = compose_essay_topics(n, carry, lambda: _pick_essay_topic(self._ws))
-                note = "作文题目已在生成时选定。每一篇都可以单独换成别的题目。"
+                note = ""
                 if carry:
-                    note = "含昨天没写完的作文。每一篇都可以单独换成别的题目。"
+                    note = "含昨天没写完的作文。"
                 tasks.append({
                     "id": "t_essay", "kind": "essay", "title": title, "unit": unit,
                     "target": len(topics), "done": 0, "topic": topics[0] if topics else "",
@@ -1039,11 +1028,7 @@ class ComprehensiveDailyPlanPage(QWidget):
                 continue
             n = max(0, int(self._set_spins[d["kind"]].value()))
             note = ""
-            if kind == "sentence_review":
-                note = "会/不会复习，会则计入完成并移除"
-            elif kind == "app_words":
-                note = "已按红星自动抽好，不区分来自哪本单词书。"
-            elif kind == "news_read":
+            if kind == "news_read":
                 note = "需做批注才算阅读"
             selected: List[Dict[str, Any]] = []
             if kind == "app_words" and n > 0:
@@ -1281,10 +1266,6 @@ class ComprehensiveDailyPlanPage(QWidget):
         lab = QLabel("今天还没有计划")
         lab.setStyleSheet(label_css(FONT_EMPH, "#e2e8f0", weight=800))
         lay.addWidget(lab, 0)
-        hint = QLabel("点「生成今日计划」创建今日任务。下方各模块（单词 / 例句 / 阅读 / 作文 / 口语）会立即显示今日要学的内容占位。")
-        hint.setWordWrap(True)
-        hint.setStyleSheet(label_css(FONT_XS, "#94a3b8"))
-        lay.addWidget(hint, 0)
         self._inner_lay.addWidget(box, 0)
 
     def _render_summary(self, plan: Dict[str, Any]) -> None:
@@ -1346,7 +1327,7 @@ class ComprehensiveDailyPlanPage(QWidget):
         lay.addLayout(top, 0)
 
         if t is None:
-            ph = QLabel("今日还未生成计划。点「生成今日计划」后，这里会显示今日要学的具体内容（可在各任务下「添加」条目）。")
+            ph = QLabel("今日还未生成计划")
             ph.setWordWrap(True)
             ph.setStyleSheet(label_css(FONT_XS, "#64748b"))
             lay.addWidget(ph, 0)
@@ -1404,7 +1385,7 @@ class ComprehensiveDailyPlanPage(QWidget):
         if kind in ("wordbook_filter", "new_words", "app_words"):
             items = t.get("selected") or []
             if not items:
-                return self._placeholder_layout("还没有添加具体单词，点「添加」选择要学习的条目。")
+                return self._placeholder_layout("还没有添加具体单词")
             grid = QGridLayout(); grid.setSpacing(6); grid.setContentsMargins(0, 0, 0, 0)
             cols = 2
             for idx, w in enumerate(items):
@@ -1421,7 +1402,7 @@ class ComprehensiveDailyPlanPage(QWidget):
         if kind == "sentence_review":
             items = t.get("selected") or []
             if not items:
-                return self._placeholder_layout("还没有添加例句，点「添加」从例句库选择。")
+                return self._placeholder_layout("还没有添加例句")
             box = QVBoxLayout(); box.setContentsMargins(0, 0, 0, 0); box.setSpacing(6)
             for s in items[:8]:
                 en = str(s.get("en", ""))
@@ -1437,7 +1418,7 @@ class ComprehensiveDailyPlanPage(QWidget):
         if kind == "essay":
             topics = t.get("topics") or ([t.get("topic")] if t.get("topic") else [])
             if not topics:
-                return self._placeholder_layout("还没有选定作文题目，点「随机选题」或生成计划时自动选定。")
+                return self._placeholder_layout("还没有选定作文题目")
             carried = {str(item).strip() for item in (t.get("carried_topics") or [])}
             box = QVBoxLayout(); box.setContentsMargins(0, 0, 0, 0); box.setSpacing(8)
             for index, tp in enumerate(topics):
@@ -1465,7 +1446,7 @@ class ComprehensiveDailyPlanPage(QWidget):
             box.addWidget(self._muted_label(f"小说：{title or '未选'}（从第 {t.get('chapter', 1)} 章起）"))
             return box
         if kind == "news_read":
-            return self._placeholder_layout("阅读新闻网站并完成批注即计入完成。点下方「去阅读」。")
+            return self._placeholder_layout("阅读并完成批注")
         if kind == "mock":
             box = QVBoxLayout(); box.setContentsMargins(0, 0, 0, 0); box.setSpacing(6)
             p1t = t.get("part1_target", 0); p23t = t.get("part23_target", 0)
@@ -1994,10 +1975,6 @@ class WordStudyModeDialog(QWidget):
         self._word.setAlignment(Qt.AlignCenter)
         lay.addWidget(self._word, 0)
 
-        self._info = QLabel("只判断「会 / 不会」：会则计入完成并移除，不会则留到后面再练。")
-        self._info.setWordWrap(True)
-        self._info.setStyleSheet(label_css(FONT_XS, "#64748b"))
-        lay.addWidget(self._info, 0)
         lay.addStretch(1)
 
         btns = QHBoxLayout()
@@ -2152,7 +2129,7 @@ class SentenceItemPickerDialog(QDialog):
             it.setHidden(hidden)
             if not hidden:
                 shown += 1
-        self._info.setText(f"共 {shown} 句可多选（Ctrl / Shift 多选）。")
+        self._info.setText(f"共 {shown} 句")
 
     def _on_ok(self) -> None:
         self._picked = []

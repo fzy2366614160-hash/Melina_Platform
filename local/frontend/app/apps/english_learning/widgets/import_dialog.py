@@ -125,7 +125,7 @@ class ImportWordsDialog(QDialog):
         manual_lay = QVBoxLayout(manual_tab)
         manual_lay.setSpacing(8)
 
-        tip = QLabel("每行一个单词，可选在单词后用「|」分隔添加例句。\n例如：\nprogress\nprogress|The project progressed well.")
+        tip = QLabel("每行一个单词，可选在单词后用「|」分隔添加例句。")
         tip.setWordWrap(True)
         tip.setStyleSheet(el_theme.tip_label_css())
         manual_lay.addWidget(tip)
@@ -261,7 +261,7 @@ class ImportPhrasesDialog(QDialog):
         root = QVBoxLayout(self)
         root.setSpacing(10)
 
-        tip = QLabel("每行一个短语，用「|」分隔依赖词和释义。\n例如：\ngive up|give|放弃\ncome up with|come|提出")
+        tip = QLabel("每行一个短语，用「|」分隔依赖词和释义。")
         tip.setWordWrap(True)
         tip.setStyleSheet(el_theme.tip_label_css())
         root.addWidget(tip)
@@ -316,11 +316,7 @@ class ImportSentencesDialog(QDialog):
         root = QVBoxLayout(self)
         root.setSpacing(10)
 
-        tip = QLabel(
-            "每行一个例句，用「|」分隔依赖词和中文翻译。\n"
-            "例如：\n"
-            "Yesterday, I came up with a wonderful idea.|come up with|昨天，我想出了一个好主意。"
-        )
+        tip = QLabel("每行一个例句，用「|」分隔依赖词和中文翻译。")
         tip.setWordWrap(True)
         tip.setStyleSheet(el_theme.tip_label_css())
         root.addWidget(tip)

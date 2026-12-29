@@ -505,9 +505,6 @@ class WordBookLauncher(QWidget):
         title = QLabel("单词书")
         title.setStyleSheet(label_css(FONT_PAGE, "#e2e8f0", weight=800))
         root.addWidget(title)
-        sub = QLabel("点击词书查看单词，详情由有道爬取；星标表示是否已收藏到本地单词表。")
-        sub.setStyleSheet(label_css(FONT_XS, "#94a3b8"))
-        root.addWidget(sub)
 
         # 词书场景视图（page1）
         self._view = WordBookView(
@@ -823,7 +820,7 @@ class BookShelf(QWidget):
             self._inner.setMaximumSize(16777215, 16777215)
             self._scroll.setWidgetResizable(True)
             self._scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
-            tip = QLabel("还没有设为学习的单词书。到「单词书」里打开一本，点「设为学习」。")
+            tip = QLabel("还没有设为学习的单词书。")
             tip.setWordWrap(True)
             tip.setStyleSheet(label_css(FONT_BODY, "#94a3b8"))
             self._row.addWidget(tip, 1)
@@ -1382,7 +1379,7 @@ class WordBookView(QWidget):
         self._star_spin.setVisible(False)
         self._star_btn.setVisible(False)
         self._star_red_btn.setVisible(False)
-        lab = QLabel("在左侧选择单词查看详情（有道爬取 + 本地收藏状态）。")
+        lab = QLabel("未选择单词")
         lab.setWordWrap(True)
         lab.setStyleSheet(label_css(FONT_BODY, "#64748b", extra="padding:24px"))
         self._detail_lay.addWidget(lab)
@@ -2099,10 +2096,7 @@ class WordbookSessionPage(QWidget):
             reveal.setStyleSheet(el_theme.btn_primary_qss())
             reveal.clicked.connect(lambda _=False: self._reveal())
             host_lay.addWidget(reveal, 0, Qt.AlignHCenter)
-            hold = QLabel("释义和例句显示在这里。")
-            hold.setAlignment(Qt.AlignTop | Qt.AlignHCenter)
-            hold.setStyleSheet(label_css(FONT_BODY, "#64748b", extra="padding:12px;"))
-            host_lay.addWidget(hold, 1)
+            host_lay.addStretch(1)
             self._bottom_lay.addWidget(host, 1)
         else:
             # 学习模式：已缓存则直接显示音标，否则立即发起爬取（音标），不展示释义。

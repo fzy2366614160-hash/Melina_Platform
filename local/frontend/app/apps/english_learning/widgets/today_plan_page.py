@@ -76,11 +76,6 @@ class PlanGenerateDialog(QDialog):
         mode_lay.addStretch(1)
         root.addLayout(mode_lay, 0)
 
-        tip = QLabel("抽取前自动排除「不再考虑」的词与处于艾宾浩斯封锁期（刚复习过）的词。")
-        tip.setWordWrap(True)
-        tip.setStyleSheet(label_css(FONT_XS, "#94a3b8"))
-        root.addWidget(tip, 0)
-
         # 细致模式面板
         self._detail = QFrame()
         self._detail.setStyleSheet(
@@ -195,7 +190,7 @@ class PlanGenerateDialog(QDialog):
             self._book_lay.addWidget(c, 0)
             self._book_checks.append(c)
         if not any_learning:
-            hint = QLabel("（暂无设为「学习」的单词书。请在单词书内点「设为学习」开启。）")
+            hint = QLabel("暂无设为「学习」的单词书")
             hint.setWordWrap(True)
             hint.setStyleSheet(label_css(FONT_XS, "#64748b"))
             self._book_lay.addWidget(hint, 0)

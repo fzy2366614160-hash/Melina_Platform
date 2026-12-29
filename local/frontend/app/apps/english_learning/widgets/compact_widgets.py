@@ -109,6 +109,15 @@ def _is_yellow_book_fav(ws: Dict[str, Any], lemma: str) -> bool:
     return elm.fav_type_of(w) == "yellow"
 
 
+def _is_red_book_fav(ws: Dict[str, Any], lemma: str) -> bool:
+    w = find_word_by_lemma(ws.get("words") or [], lemma)
+    if not w or not w.get("favorited"):
+        return False
+    if elm.fav_source_of(w) == "search":
+        return False
+    return elm.fav_type_of(w) == "red"
+
+
 def _yellow_filtered_count(ws: Dict[str, Any], book: Dict[str, Any]) -> int:
     from app.apps.english_learning.word_pools import book_yellow_filtered
 
@@ -217,7 +226,7 @@ class WordBookMiniWidget(QWidget):
         self._book_info = QLabel("")
         self._book_info.setWordWrap(True)
         self._book_info.setMinimumWidth(0)
-        self._book_info.setMinimumHeight(int(FONT_XS * 1.6 * 2))
+        self._book_info.setMinimumHeight(int(FONT_XS * 1.6 * 3))
         self._book_info.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Preferred)
         self._book_info.setStyleSheet(label_css(FONT_XS, _MUTED))
         v.addWidget(self._book_info)
@@ -225,10 +234,10 @@ class WordBookMiniWidget(QWidget):
         # 两个模式入口
         row = QHBoxLayout()
         row.setSpacing(8)
-        self._btn_filter = QPushButton("过滤模式（逐词筛选/收藏）")
+        self._btn_filter = QPushButton("过滤模式")
         self._btn_filter.setStyleSheet(_BTN_QSS)
         self._btn_filter.clicked.connect(lambda: self._enter_mode("filter"))
-        self._btn_study = QPushButton("学习模式（会/不会）")
+        self._btn_study = QPushButton("学习模式")
         self._btn_study.setStyleSheet(_BTN_QSS)
         self._btn_study.clicked.connect(lambda: self._enter_mode("study"))
         row.addWidget(self._btn_filter, 1)
@@ -280,26 +289,31 @@ class WordBookMiniWidget(QWidget):
         self.session_active.emit(False)
         self._stack.setCurrentIndex(1)
 
-    def _book_info_text(self, total: int, filtered: int, favs: int, reviewable: int) -> str:
-        """可复习单独一行，避免窄窗口把行尾裁掉。"""
+    def _book_info_text(self, total: int, filtered: int, favs: int, reds: int, reviewable: int) -> str:
         held = max(0, _yellow_filtered_count(self._ws, self._book) - reviewable)
         lines = [
             f"共 {total} 词  ·  已过滤 {filtered}",
-            f"黄星收藏 {favs}  ·  可复习 {reviewable}",
+            f"黄星收藏 {favs}  ·  红星收藏 {reds}",
+            f"可复习 {reviewable}",
         ]
         if held:
             lines.append(f"另有 {held} 个黄星暂不可学")
         return "\n".join(lines)
+
+    def _book_star_counts(self) -> tuple:
+        favs = sum(1 for x in self._book_words if _is_yellow_book_fav(self._ws, x))
+        reds = sum(1 for x in self._book_words if _is_red_book_fav(self._ws, x))
+        return favs, reds
 
     def _refresh_book_view(self) -> None:
         if not self._book:
             return
         words = self._book.get("words") or []
         self._filtered_set = set(_cursor_filtered_lemmas(self._ws, self._book))
-        favs = sum(1 for x in self._book_words if _is_yellow_book_fav(self._ws, x))
+        favs, reds = self._book_star_counts()
         filtered = len(self._filtered_set)
         reviewable = len(eligible_study_lemmas(self._ws, self._book))
-        self._book_info.setText(self._book_info_text(len(words), filtered, favs, reviewable))
+        self._book_info.setText(self._book_info_text(len(words), filtered, favs, reds, reviewable))
         self._render_words()
 
     def _on_book_clicked(self, item: QListWidgetItem) -> None:
@@ -310,11 +324,11 @@ class WordBookMiniWidget(QWidget):
         self._book_words = [str(x).strip() for x in (self._book.get("words") or []) if str(x).strip()]
         words = self._book.get("words") or []
         self._filtered_set = set(_cursor_filtered_lemmas(self._ws, self._book))
-        favs = sum(1 for x in self._book_words if _is_yellow_book_fav(self._ws, x))
+        favs, reds = self._book_star_counts()
         filtered = len(self._filtered_set)
         reviewable = len(eligible_study_lemmas(self._ws, self._book))
         self._book_title.setText(str(self._book.get("name", "")))
-        self._book_info.setText(self._book_info_text(len(words), filtered, favs, reviewable))
+        self._book_info.setText(self._book_info_text(len(words), filtered, favs, reds, reviewable))
         self._word_filter = "all"
         self._word_search = ""
         self._search.setText("")

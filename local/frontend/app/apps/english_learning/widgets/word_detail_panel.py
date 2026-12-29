@@ -130,11 +130,6 @@ class RecordDialog(QDialog):
         root = QVBoxLayout(self)
         root.setSpacing(12)
 
-        tip = QLabel("点击「开启麦克风」开始录音，说完后点击「停止」。")
-        tip.setWordWrap(True)
-        tip.setStyleSheet(label_css(FONT_XS, "#94a3b8"))
-        root.addWidget(tip)
-
         self._status = QLabel("未开始")
         self._status.setStyleSheet(label_css(FONT_BODY, "#e2e8f0"))
         self._status.setAlignment(Qt.AlignCenter)
@@ -714,9 +709,6 @@ class WordDetailPanel(QWidget):
     def _build_notes_section(self, lay: QVBoxLayout, word: Dict[str, Any], edit_mode: bool) -> None:
         if edit_mode:
             self._section_title(lay, "单词批注")
-            tip = QLabel("提示：输入「标题：」后回车换行，标题会自动加粗变大。")
-            tip.setStyleSheet(label_css(FONT_XS, "#94a3b8"))
-            lay.addWidget(tip)
             self._edit_notes = QTextEdit()
             self._edit_notes.setPlainText(str(word.get("notes", "") or ""))
             self._edit_notes.setStyleSheet(
@@ -1004,7 +996,7 @@ class WordDetailPanel(QWidget):
 
     def show_empty(self) -> None:
         self._clear()
-        lab = QLabel("在搜索栏输入单词查询，或从左侧词库选择。")
+        lab = QLabel("未选择单词")
         lab.setWordWrap(True)
         lab.setStyleSheet(label_css(FONT_XS, "#64748b", extra="padding:24px"))
         self._lay.addWidget(lab)

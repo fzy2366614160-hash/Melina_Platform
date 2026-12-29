@@ -490,7 +490,7 @@ class SegmentedReader(QWidget):
         self._deck_meta.setStyleSheet(label_css(FONT_XS, "#93C5FD"))
         lay.addWidget(self._deck_meta)
 
-        self._deck_text = QLabel("点「下一句」，只朗读这一句。")
+        self._deck_text = QLabel("")
         self._deck_text.setWordWrap(True)
         self._deck_text.setAlignment(Qt.AlignLeft | Qt.AlignTop)
         self._deck_text.setFont(font(FONT_H2))
@@ -515,7 +515,7 @@ class SegmentedReader(QWidget):
         row.addWidget(self._deck_next, 1)
         lay.addLayout(row)
 
-        self._deck_hint = QLabel("上一句、重复本句、下一句都只动一句，读完会停住。")
+        self._deck_hint = QLabel("")
         self._deck_hint.setWordWrap(True)
         self._deck_hint.setStyleSheet(label_css(FONT_XS, "#94A3B8"))
         lay.addWidget(self._deck_hint)
@@ -1046,11 +1046,11 @@ class SegmentedReader(QWidget):
         total = len(self._cursor)
         if total <= 0:
             self._deck_meta.setText("还没有正文")
-            self._deck_text.setText("打开一章小说、一篇新闻或专题后，从第一句开始听。")
+            self._deck_text.setText("")
         else:
             self._deck_meta.setText(f"共 {total} 句")
-            self._deck_text.setText("点「下一句」，从第一句开始。读完会停住，不会自动往下。")
-        self._deck_hint.setText("上一句、重复本句、下一句都只动一句。")
+            self._deck_text.setText("")
+        self._deck_hint.setText("")
         self._sync_deck_buttons()
 
     def _sync_deck_buttons(self) -> None:
@@ -1103,7 +1103,7 @@ class SegmentedReader(QWidget):
         self._highlight_listen(step.row, sentence=step.text)
         self._deck_text.setText(step.text)
         self._deck_meta.setText(f"第 {step.index + 1} / {step.total} 句")
-        self._deck_hint.setText("这一句读完会停住。")
+        self._deck_hint.setText("")
         self._sync_deck_buttons()
 
     def start_listen(self) -> None:
@@ -1167,7 +1167,7 @@ class SegmentedReader(QWidget):
         if sentence is None and plain:
             self._deck_meta.setText(f"连续朗读 · 第 {idx + 1} / {len(self._rows)} 段")
             self._deck_text.setText(plain)
-            self._deck_hint.setText("这是整段连读。一句一句听，用下面的「下一句」。")
+            self._deck_hint.setText("")
 
     def _mark_sentence(self, row: int, sentence: str) -> None:
         """在段落里只点亮当前这一句。"""
